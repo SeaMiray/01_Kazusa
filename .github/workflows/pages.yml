@@ -4,21 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      runner:
-        description: GitHub-hosted runner
-        type: choice
-        default: ubuntu-24.04-arm
-        options:
-          - ubuntu-24.04-arm
-          - ubuntu-latest
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-slim
     concurrency:
       group: pages-build
       cancel-in-progress: true
@@ -31,11 +23,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26'
+          node-version: '26.14.0'
           cache: npm
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         id: pages
-      - run: npm ci
+      - run: npm ci --no-fund --no-audit
       - run: npm run check
       - run: npm run build
         env:
@@ -46,7 +38,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-slim
     concurrency:
       group: pages-deploy
       cancel-in-progress: false

@@ -19,7 +19,9 @@ npm run dev
 
 ## ビルドと自動公開
 
-main へのプッシュで [GitHub Actions](.github/workflows/pages.yml) が型検査とビルドを実行します。成功すると dist の内容を GitHub Pages に公開します。公開時は Pages から取得した URL を SITE_URL に設定し、サブディレクトリのパスと共有用メタデータに反映します。
+main へのプッシュで [GitHub Actions](.github/workflows/pages.yml) が型検査とビルドを実行します。ビルドと公開には軽量な ubuntu-slim を使用します。Node.js は 26.14.0 に固定し、依存関係は npm ci で復元します。
+
+ビルドが成功すると dist の内容を GitHub Pages に公開します。公開時は Pages から取得した URL を SITE_URL に設定し、サブディレクトリのパスと共有用メタデータに反映します。
 
 ローカルでは SITE_URL を設定せずに、次の順に実行します。
 
