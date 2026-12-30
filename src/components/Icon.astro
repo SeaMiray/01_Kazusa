@@ -1,0 +1,15 @@
+---
+import {siSpotify,siApplemusic,siInstagram,siYoutube} from 'simple-icons';
+const {name} = Astro.props;
+const brands:Record<string,{path:string}> = { Spotify:siSpotify,'Apple Music':siApplemusic,Instagram:siInstagram,YouTube:siYoutube };
+const paths:Record<string,string> = {
+  book:'M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14',
+  next:'M2 12h19m-8-8 8 8-8 8',prev:'M22 12H3m8-8-8 8 8 8',
+  out:'M4 20 20 4M5 4h15v15', close:'M4 4l16 16M4 20 20 4',
+  stack:'M7 4h10v16H7zM3 6v12M21 6v12', list:'M3 5h18M3 12h18M3 19h18',
+  plus:'M2 12h20M12 2v20',menu:'M1 8h22M1 16h22'
+};
+---
+<svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+  {brands[name] ? <path fill="currentColor" d={brands[name].path}/> : <path d={paths[name]} fill="none" stroke="currentColor" stroke-width="1.6" />}
+</svg>

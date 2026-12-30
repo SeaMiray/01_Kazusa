@@ -1,0 +1,10 @@
+---
+import {streams, type Release} from '../catalog';
+import Icon from './Icon.astro';
+interface Props {release:Release}
+const {release}=Astro.props;
+---
+<div class="streams">
+  {Object.entries(streams(release)).map(([name,href])=><a href={href} target="_blank" rel="noopener"><Icon name={name}/>{name}</a>)}
+  <a href={'https://linkco.re/'+release.linkcore+'?lang=ja'} aria-label="ほかで聴く その他の配信サービス" title="その他の配信サービス" target="_blank" rel="noopener">ほかで聴く <Icon name="out"/></a>
+</div>

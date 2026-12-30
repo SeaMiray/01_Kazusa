@@ -1,0 +1,28 @@
+{
+  "name": "kazusa-official",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node qa/browser.mjs",
+    "portable": "npm run build && node qa/portable.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^6.0.2",
+    "@fontsource/anton": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "astro": "^7.5.5",
+    "simple-icons": "^16.42.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}

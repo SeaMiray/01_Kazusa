@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/anton/latin-400.css';
+import '../styles/site.css';
+import '../styles/motion.css';
+import { artist, releases, videos, number, date, asset } from '../catalog';
+import Cover from '../components/Cover.astro';
+import Music from '../components/Music.astro';
+import Icon from '../components/Icon.astro';
+const nav = ['Music', 'Video', 'Profile', 'Links'];
+const social = Object.entries(artist.links);
+const title = artist.name + ' | Official Website';
+const description = '熊本を拠点に活動するラッパー、Kazusaの公式サイト。最新リリース『'+releases[0].name+'』、全作品のトラックリスト、配信リンク、MV、プロフィール。';
+const url = Astro.site && new URL(asset('/'), Astro.site).href;
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta name="theme-color" content="#101010"/>
+  <link rel="icon" href={asset('/mark.svg')}/>
+  <link rel="preload" as="image" href={asset('/photos/kazusa.webp')}/>
+  {url && <link rel="canonical" href={url}/>}
+  {url && <meta property="og:url" content={url}/>}
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="ja_JP"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={url ? new URL('og.jpg',url).href : asset('/og.jpg')}/>
+  <meta property="og:image:alt" content="Kazusa Official Website"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context':'https://schema.org', '@type':'MusicGroup',name:artist.name,url,
+    genre:artist.genre,sameAs:[...Object.values(artist.links),artist.profile],
+    album:releases.map(r=>({'@type':'MusicAlbum',name:r.name,datePublished:r.date,numTracks:r.tracks.length}))
+  })}/>
+</head>
+<body>
+  <a class="skip" href="#music">作品一覧へ</a>
+  <header>
+    <a class="mark" href="#top" aria-label="Kazusa トップ"><img src={asset('/mark.svg')} width="48" height="48" alt=""/></a>
+    <nav aria-label="メイン">{nav.map(n=><a href={'#'+n.toLowerCase()}>{n}</a>)}</nav>
+    <div class="social">{social.map(([name,href])=><a href={href} aria-label={name} target="_blank" rel="noopener"><Icon name={name}/></a>)}</div>
+    <button id="menu" aria-label="メニューを開く" aria-controls="mobile" aria-expanded="false"><Icon name="menu"/><Icon name="close"/></button>
+  </header>
+  <nav id="mobile" aria-label="モバイル" hidden>
+    {nav.map((n,i)=><a href={'#'+n.toLowerCase()}><small>{number(i+1)}</small>{n}<Icon name="next"/></a>)}
+    <div class="social">{social.map(([name,href])=><a href={href} aria-label={name} target="_blank" rel="noopener"><Icon name={name}/></a>)}</div>
+  </nav>
+  <main>
+    <section id="top" aria-label="表紙">
+      <figure class="scene">
+        <span class="frame"><img width="1920" height="1920" fetchpriority="high" src={asset('/photos/kazusa.webp')} draggable="false" alt="黒い花を手にしたKazusa"/></span>
+        <figcaption>Kumamoto, Japan</figcaption>
+      </figure>
+      <div class="identity">
+        <div class="name-mask"><h1>{artist.name}</h1></div>
+        <p lang="ja"><span>想い。</span><span>歌い。</span><span>伝える。</span><span>熊本生まれの表現者</span></p>
+      </div>
+      <div class="hero-bottom">
+        <div class="feature">
+          <button class="latest" data-open="0" aria-haspopup="dialog">
+            <Cover release={releases[0]}/>
+            <span><small>{releases[0].type} &nbsp; {date(releases[0].date)}</small><strong>{releases[0].name}<Icon name="plus"/></strong></span>
+          </button>
+          <a class="listen" href={'https://linkco.re/'+releases[0].linkcore+'?lang=ja'} target="_blank" rel="noopener">Listen now <Icon name="out"/></a>
+        </div>
+        <a href="#music" class="scroll" aria-label="Scroll 音楽作品へ">Scroll <Icon name="next"/></a>
+      </div>
+    </section>
+    <Music/>
+    <section id="video" aria-label="Music Video">
+      {videos.map(v=><a class="film" href={v.url} target="_blank" rel="noopener">
+        <img src={asset(v.still)} alt="" loading="lazy"/>
+        <div class="film-head"><h2>Video</h2><span>{v.length}</span></div>
+        <div class="play">
+          <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path fill="currentColor" d="M2 2v28l24-14z"/></svg>
+        </div>
+        <div class="film-info"><div><small>Dir. {v.director}</small><h3>{v.name}</h3></div><span>Watch on YouTube <Icon name="out"/></span></div>
+      </a>)}
+    </section>
+    <section id="profile">
+      <div><h2>Profile</h2><figure><img class="portrait" src={asset('/photos/tram.webp')} width="1600" height="1067" loading="lazy" alt="夜の熊本市電の窓と乗客"/><figcaption>熊本市電　Photo by Christian Chen</figcaption></figure></div>
+      <article>
+        <h3>{artist.name}</h3>
+        <small>{artist.genre} &nbsp; / &nbsp; {artist.location}</small>
+        {artist.bio.map(p=><p>{p}</p>)}
+        <a href={artist.profile} target="_blank" rel="noopener">TuneCore Japan <Icon name="out"/></a>
+      </article>
+    </section>
+  </main>
+  <footer id="links">
+    <div><h2>Links</h2></div>
+    <div class="networks">
+      {social.map(([name,href])=><a href={href} target="_blank" rel="noopener"><Icon name={name}/>{name}<Icon name="out"/></a>)}
+    </div>
+    <div class="end"><small>© {new Date().getFullYear()} Kazusa</small><details class="credits"><summary>Credits</summary><div class="sources">
+      <p>Tram — <a href="https://unsplash.com/photos/uuwiyMwt9S0" target="_blank" rel="noopener">Christian Chen</a></p>
+      <p>Rain — <a href="https://unsplash.com/photos/raindrops-on-a-window-overlooking-a-city-PP9Q3vzUpLQ" target="_blank" rel="noopener">Darth Liu</a></p>
+      <p>本人写真・ジャケット — <a href={artist.profile} target="_blank" rel="noopener">Kazusa / TuneCore Japan</a></p>
+    </div></details><a href="#top">Back to top <Icon name="next"/></a></div>
+  </footer>
+  <script src="../experience.ts"></script>
+</body>
+</html>

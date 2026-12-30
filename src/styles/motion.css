@@ -1,0 +1,106 @@
+/* Keep the type's colour boundary registered to the left edge of the portrait. */
+.name-mask {clip-path:inset(-.1em -1em 0)}
+.identity p span {display:inline-block}
+#mobile>a:nth-child(2) {animation-delay:45ms}
+#mobile>a:nth-child(3) {animation-delay:90ms}
+#mobile>a:nth-child(4) {animation-delay:135ms}
+#mobile .social {animation:up .5s .16s var(--ease) backwards}
+#music {overflow:clip}
+.film>img {translate:0 var(--rain,0px);scale:1.1}
+.play:before {content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #fff;clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--ease)}
+.flying-cover {position:fixed;z-index:5;transform-origin:top left;pointer-events:none;object-fit:cover}
+@keyframes print {
+  from {clip-path:inset(0 100% 0 0)}
+  to {clip-path:inset(0)}
+}
+@keyframes open-frame {
+  from {clip-path:inset(0 0 100% 0)}
+  to {clip-path:inset(0)}
+}
+@keyframes settle {from {scale:1.085} to {scale:1}}
+@keyframes title-in {from {transform:translateY(105%)} to {transform:translateY(0)}}
+@keyframes word {from {opacity:0;transform:translateY(.55em)} to {opacity:1;transform:translateY(0)}}
+@keyframes darken {from {background:#0000;backdrop-filter:blur(0)} to {background:#000c;backdrop-filter:blur(8px)}}
+@keyframes rule-in {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@keyframes list-in {from {opacity:0} to {opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .scene {background:none}
+  .frame {animation:open-frame .82s cubic-bezier(.55,0,.14,1) backwards}
+  .scene img {animation:settle 1.38s var(--ease) backwards}
+  .scene figcaption {animation:fade .58s .28s backwards}
+  .name-mask h1 {animation:title-in .78s .37s cubic-bezier(.19,.82,.21,1) backwards}
+  .identity p span {animation:word .52s .55s var(--ease) backwards}
+  .identity p span:nth-child(2) {animation-delay:.64s}
+  .identity p span:nth-child(3) {animation-delay:.73s}
+  .identity p span:nth-child(4) {animation-delay:.85s}
+  .hero-bottom {animation:up .64s .53s var(--ease) backwards}
+  .mark {animation:print .52s .1s var(--ease) backwards}
+  .music-heading.seen h2,.film-info.seen h3,#profile article.seen h3 {animation:word .72s var(--ease) backwards}
+  .film-info.seen>span,#profile article.seen p {animation:up .64s .08s var(--ease) backwards}
+  #profile article.seen p+p {animation-delay:.16s}
+  #profile figure.seen .portrait {animation:print .92s cubic-bezier(.44,.02,.14,1) backwards}
+  .networks a {border-bottom-color:transparent;position:relative}
+  .networks a:after {content:"";position:absolute;inset:auto 0 0;height:1px;background:#ffffff36;transform-origin:left}
+  .networks.seen a:after {animation:rule-in .8s var(--ease) backwards}
+  .networks.seen a:nth-child(2):after {animation-delay:60ms}
+  .networks.seen a:nth-child(3):after {animation-delay:120ms}
+  .networks.seen a:nth-child(4):after {animation-delay:180ms}
+  dialog {transition:opacity .16s ease-out,display .16s allow-discrete,overlay .16s allow-discrete}
+  dialog::backdrop {transition:opacity .16s ease-out,display .16s allow-discrete,overlay .16s allow-discrete}
+  dialog:not([open]) {opacity:0;pointer-events:none}
+  dialog:not([open])::backdrop {opacity:0;pointer-events:none}
+  dialog[open] .front>div,dialog[open] .front>p,dialog[open] .book-head {animation:fade .32s .09s backwards}
+  dialog[open]::backdrop {animation:darken .35s ease-out}
+  .tracks li {animation:up .36s calc(105ms + min(var(--order),9)*29ms) var(--ease) backwards}
+  .book .front h3,.tracks h4 {animation:word .46s var(--ease) backwards}
+  .row {animation:list-in .45s var(--ease) backwards}
+  .row:nth-child(2) {animation-delay:35ms}
+  .row:nth-child(3) {animation-delay:70ms}
+  .row:nth-child(4) {animation-delay:105ms}
+  .row:nth-child(5) {animation-delay:140ms}
+  .row:nth-child(n+6) {animation-delay:175ms}
+  .thumbnails .sleeve,.tracks a,.open svg,.round svg {transition:transform .38s var(--ease)}
+  .thumbnails button:active .sleeve {transform:scale(.93)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .film:hover>img {transform:scale(1.046)}
+  .film:hover .play:before {clip-path:inset(0)}
+  .open:hover svg:last-child {transform:translateX(5px)}
+  [data-step="-1"]:hover svg {transform:translateX(-4px)}
+  [data-step="1"]:hover svg {transform:translateX(4px)}
+  .thumbnails button:not([aria-pressed=true]):hover .sleeve {transform:translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .film>img {scale:none;translate:none}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .rack {transition:transform .45s var(--ease),translate .55s var(--ease),scale .55s var(--ease),rotate .55s var(--ease);transform-origin:50% 65%}
+  .rack.dragging {scale:calc(1 + var(--lift,0)*.026);translate:0 -1.2%;transition-duration:.2s}
+  .stack-next,.stack-back {transition:transform .56s var(--ease)}
+  .dragging .stack-next {transform:translate(2.3%,1.1%) rotate(3.7deg)}
+  .dragging .stack-back {transform:translate(-1.6%,1%) rotate(-3.3deg)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .rack:hover:not(.dragging) {translate:0 -1.1%;rotate:-.45deg;transform:perspective(1250px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+  .case .sleeve:after {
+    background:linear-gradient(112deg,transparent 22%,#fff1 40%,#fff2 46%,transparent 64%) var(--gloss,50%) 50% / 210% 100%;
+    opacity:0;transition:opacity .3s,background-position .48s var(--ease)
+  }
+  .rack:hover:not(.dragging) .case .sleeve:after {opacity:.56}
+  .rack:hover .stack-next {transform:translate(2%,1.1%) rotate(3.6deg)}
+  .rack:hover .stack-back {transform:translate(-1.2%,1%) rotate(-2.8deg)}
+}
+
+.front {transform-origin:right center}
+.tracks {transform-origin:left center}
+.leaf {position:absolute;inset-inline:0;overflow:clip;pointer-events:none;z-index:2}
+.leaf>.tracks,.leaf>.front {position:absolute;inset-block:0;width:50%;backface-visibility:hidden}
+.leaf>.front {left:0}
+.leaf>.tracks {right:0}
+.leaf * {animation:none!important;transition:none!important}
+.leaf>div:not(:first-child):after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,#0007,transparent 45%,#fff1 80%,transparent);opacity:.45
+}
+@media(max-width:740px){.leaf{display:none}}

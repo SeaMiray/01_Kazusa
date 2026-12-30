@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.research/
+.env*
+*.log
+*.zip
+Kazusa-Preview.html
+GUIDE.md
+docs/*.md
+docs/screens/

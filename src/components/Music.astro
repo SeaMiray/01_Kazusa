@@ -1,0 +1,83 @@
+---
+import { releases, date, number, streams, asset } from '../catalog';
+import Icon from './Icon.astro';
+import Cover from './Cover.astro';
+import Streams from './Streams.astro';
+---
+<section id="music" aria-label="ディスコグラフィー">
+  <div class="music-heading">
+    <h2>Music</h2>
+    <div class="views">
+      <button aria-label="Cover ジャケット表示" aria-pressed="true" data-mode="deck"><Icon name="stack"/>Cover</button>
+      <button aria-label="List 一覧表示" aria-pressed="false" data-mode="list"><Icon name="list"/>List</button>
+    </div>
+  </div>
+  <div id="deck">
+    <div class="rack" role="group" aria-label="左右にめくって作品を選択">
+      <img class="stack-back" aria-hidden="true" src={asset(releases[2].art)} alt="" draggable="false" />
+      <img class="stack-next" aria-hidden="true" src={asset(releases[1].art)} alt="" draggable="false" />
+      {releases.map((r,i)=><button class="case" data-id={i} data-offset={i} data-tracks={JSON.stringify(r.tracks.map(t=>t.name))} tabindex={i===0?0:-1} aria-label={r.name} data-title={r.name+' Kazusa'}>
+        <Cover release={r}/>
+      </button>)}
+      <img hidden class="paper-source" src={asset('/press/paper.webp')} alt=""/>
+      <canvas class="curl" aria-hidden="true" hidden></canvas>
+    </div>
+    <div class="paging">
+      <button data-step="-1" class="round" aria-label="前の作品"><Icon name="prev"/></button>
+      <span class="counter"><b id="index">01</b><i></i>{number(releases.length)}</span>
+      <span class="gesture">左右にめくる</span>
+      <button data-step="1" class="round" aria-label="次の作品"><Icon name="next"/></button>
+    </div>
+    <div class="jacket-copy" aria-live="polite" aria-atomic="true">
+      {releases.map((r,i)=><div class="release" hidden={i!==0}>
+        <small class="edition"><time>{date(r.date)}</time><span>{r.type}</span><span>{r.tracks.length} {r.tracks.length===1?'Track':'Tracks'}</span></small>
+        <h3 class:list={{long:r.name.length>16}}>{r.name}</h3>
+        <p class="note">{r.note.split(/(?<=。)/).map(line=><span>{line}</span>)}</p>
+        <div class="actions"><button data-open={i} class="open" aria-haspopup="dialog"><Icon name="book"/>ジャケットを開く<Icon name="next"/></button><Streams release={r}/></div>
+      </div>)}
+    </div>
+    <div class="thumbnails" role="group" aria-label="ジャケットから選ぶ">
+      {releases.map((r,i)=><button data-pick={i} aria-label={r.name+' Kazusa'} title={r.name} aria-pressed={i===0}><Cover release={r}/><span class="indicator" aria-hidden="true"></span></button>)}
+    </div>
+  </div>
+  <div id="list" hidden>
+    {releases.map((r,i)=><button data-open={i} class="row" aria-haspopup="dialog">
+      <span>{number(i+1)}</span><Cover release={r}/><strong>{r.name}</strong><span>{r.type}</span><time>{date(r.date)}</time><Icon name="plus"/>
+    </button>)}
+  </div>
+  <dialog aria-labelledby="book-title">
+    <div class="book-head">
+      <span id="book-title">Liner Notes</span>
+      <div><button data-page="-1" aria-label="前の作品へ"><Icon name="prev"/></button>
+      <button data-page="1" aria-label="次の作品へ"><Icon name="next"/></button>
+      <button id="close" aria-label="閉じる" autofocus><Icon name="close"/></button></div>
+    </div>
+    <div class="spread">
+    {releases.map(r=>{
+      const other = releases.findIndex(o=>o.id===r.related);
+      return <article class="book" data-kind={r.type} hidden>
+        <div class="front">
+          <Cover release={r}/>
+          <div><small>{r.type} &nbsp; / &nbsp; {date(r.date)}</small>
+          <h3>{r.name}</h3></div>
+          <Streams release={r}/>{r.type==='Album' && <p class="book-note">{r.note}</p>}
+        </div>
+        <div class="tracks">
+          <h4>Tracklist <small>{number(r.tracks.length)} {r.tracks.length===1?'track':'tracks'}</small></h4>
+          <ol>{r.tracks.map((t,k)=><li style={`--order:${k}`}>
+            <span>{number(k+1)}</span>
+            <div>{t.name}<small>Prod. {t.producer}</small></div>
+            {t.video && <a class="mv" href={t.video} target="_blank" rel="noopener" aria-label={t.name+' MV'}>MV<Icon name="out"/></a>}
+            {Object.entries(streams(r,t)).map(([name,href])=><a href={href} target="_blank" rel="noopener" title={name} aria-label={t.name+' を'+name+'で聴く'}><Icon name={name}/></a>)}
+          </li>)}</ol>
+          {r.type==='Single' && <p class="book-note">{r.note}</p>}
+          {other>=0 && <button data-related={other}><small>Related {releases[other].type}</small><strong>{releases[other].name}</strong><Icon name="next"/></button>}
+        </div>
+      </article>
+    })}
+    </div>
+  </dialog>
+  <noscript><style>#deck,.views,.latest{display:none!important}</style>
+    {releases.map(r=><article><h3>{r.name}</h3><Streams release={r}/><p>{r.tracks.map(t=>t.name).join(' / ')}</p></article>)}
+  </noscript>
+</section>

@@ -1,0 +1,8 @@
+---
+import { asset, type Release } from '../catalog';
+interface Props { release:Release }
+const {release:r}=Astro.props;
+---
+<span class="sleeve" aria-hidden="true">
+  <img width="800" height="800" draggable="false" src={asset(r.art)} alt=""/>
+</span>
