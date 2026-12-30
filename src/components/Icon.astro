@@ -3,6 +3,7 @@ import {siSpotify,siApplemusic,siInstagram,siYoutube} from 'simple-icons';
 const {name} = Astro.props;
 const brands:Record<string,{path:string}> = { Spotify:siSpotify,'Apple Music':siApplemusic,Instagram:siInstagram,YouTube:siYoutube };
 const paths:Record<string,string> = {
+  share:'M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3',
   book:'M12 6C9 4 6 4 2 4v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14',
   next:'M2 12h19m-8-8 8 8-8 8',prev:'M22 12H3m8-8-8 8 8 8',
   out:'M4 20 20 4M5 4h15v15', close:'M4 4l16 16M4 20 20 4',

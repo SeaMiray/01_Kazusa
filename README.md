@@ -2,7 +2,7 @@
 
 熊本を拠点に活動するラッパー、Kazusaの公式サイト。AstroとTypeScriptで構築しています。
 
-[公式サイト](https://seamiray.github.io/01_Kazusa/) ・ [Music](https://seamiray.github.io/01_Kazusa/#music) ・ [デプロイ履歴](https://github.com/SeaMiray/01_Kazusa/actions/workflows/pages.yml)
+[公式サイト](https://01-kazusa.pages.dev/) ・ [Music](https://01-kazusa.pages.dev/#music) ・ [Tightrope](https://01-kazusa.pages.dev/music/tightrope/)
 
 ## 開発
 
@@ -14,14 +14,15 @@ npm run dev
 ```
 
 - 作品、プロフィール、配信先は [src/catalog.ts](src/catalog.ts) で管理します。作品は新しい順に登録し、正方形の画像を public/covers に追加してください。
+- 作品ごとのページは `/music/作品ID/` に生成されます。共有済みのリンクを保つため、公開後は作品IDを維持してください。新しいIDには半角英小文字、数字、ハイフンを使います。
 - ジャケットの描画は [src/jacket.ts](src/jacket.ts)、操作は [src/experience.ts](src/experience.ts)、見開きの演出は [src/motion.ts](src/motion.ts) で調整できます。
 - 写真とジャケットのクレジットはサイト末尾の Credits、書体とアイコンのライセンスは [public/licenses](public/licenses) にあります。
 
 ## ビルドと自動公開
 
-main へのプッシュで [GitHub Actions](.github/workflows/pages.yml) が型検査とビルドを実行します。ビルドと公開には軽量な ubuntu-slim を使用します。Node.js は 26.14.0 に固定し、依存関係は npm ci で復元します。
+公式サイトは Cloudflare Pages の Git 連携で公開しています。main へのプッシュでビルドし、dist を配信します。公開 URL は SITE_URL、CF_PAGES_URL の順で使用します。独自ドメインを設定する場合は本番用の SITE_URL も変更してください。
 
-ビルドが成功すると dist の内容を GitHub Pages に公開します。公開時は Pages から取得した URL を SITE_URL に設定し、サブディレクトリのパスと共有用メタデータに反映します。
+[GitHub Pages 向けのワークフロー](.github/workflows/pages.yml) は独立して動きます。ubuntu-slim で型検査とビルドを実行し、GitHub Pages のサブディレクトリに合わせて出力します。
 
 ローカルでは SITE_URL を設定せずに、次の順に実行します。
 
@@ -42,4 +43,5 @@ node qa/browser.mjs --webkit
 node qa/layout.mjs
 node qa/motion.mjs
 node qa/touch.mjs
+node qa/booklet.mjs
 ```

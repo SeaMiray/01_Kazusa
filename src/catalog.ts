@@ -85,6 +85,7 @@ export const releases: Release[] = [
   }
 ];
 
+export const releasePath = (r:Release) => 'music/'+r.id;
 export const number = (n: number) => String(n).padStart(2, '0');
 export const date = (iso: string) => iso.replaceAll('-', '.');
 export function streams(r: Release, track?: Track) {

@@ -40,6 +40,68 @@ export function clearFlight(){
     b.querySelector<HTMLElement>('.sleeve')?.style.removeProperty('opacity');
   });
 }
+
+// Only the header can be pulled down. Keep the track list free to scroll.
+export function enablePullDown(dialog:HTMLDialogElement) {
+  const head=dialog.querySelector<HTMLElement>('.book-head')!;
+  const handle=head.querySelector<HTMLButtonElement>('.pull')!;
+  const narrow=matchMedia('(max-width:740px)');
+  let pointer=-1,start=0,offset=0,lastY=0,lastTime=0,velocity=0;
+  let motion:Animation|undefined;
+  function reset(){
+    motion?.cancel();
+    motion=undefined;
+    pointer=-1;
+    dialog.style.removeProperty('--shade');
+    dialog.style.removeProperty('translate');
+  }
+  head.addEventListener('pointerdown',e=>{
+    if(!narrow.matches || !e.isPrimary || e.button!==0 || (e.target as Element).closest('button:not(.pull),input'))return;
+    reset();
+    pointer=e.pointerId;
+    start=lastY=e.clientY;
+    lastTime=e.timeStamp;
+    velocity=offset=0;
+    (e.target===handle?handle:head).setPointerCapture(pointer);
+  });
+  handle.onclick=()=>{if(!motion && offset<5)dialog.close()};
+  head.addEventListener('pointermove',e=>{
+    if(e.pointerId!==pointer)return;
+    if(!offset && e.clientY-start<5)return;
+    if(!offset)clearFlight();
+    const dt=e.timeStamp-lastTime;
+    if(dt>0)velocity=.4*velocity+.6*(e.clientY-lastY)/dt;
+    lastY=e.clientY;
+    lastTime=e.timeStamp;
+    offset=Math.max(0,lastY-start);
+    if(reduced.matches)return;
+    dialog.style.translate='0 '+offset+'px';
+    dialog.style.setProperty('--shade',String(Math.max(.1,1-offset/dialog.clientHeight)));
+  });
+  function release(e:PointerEvent){
+    if(e.pointerId!==pointer)return;
+    pointer=-1;
+    const speed=e.timeStamp-lastTime<90 ? velocity : 0;
+    const dismiss=e.type==='pointerup' && offset>25 && offset+speed*100>Math.min(135,dialog.clientHeight*.18);
+    const finish=()=>{reset();if(dismiss && dialog.open)dialog.close()};
+    if(!offset || reduced.matches){finish();return}
+    const target=dismiss?dialog.clientHeight:0;
+    dialog.style.setProperty('--shade',dismiss?'0':'1');
+    motion=play(dialog,[{translate:'0 '+offset+'px'},{translate:'0 '+target+'px'}],
+      dismiss?230:310,0,dismiss?'cubic-bezier(.34,.1,.55,1)':ease);
+    const current=motion;
+    current.addEventListener('finish',()=>{
+      if(current!==motion)return;
+      if(dismiss)dialog.dataset.pulled='';
+      finish();
+    });
+  }
+  head.addEventListener('pointerup',release);
+  head.addEventListener('pointercancel',release);
+  head.addEventListener('lostpointercapture',release);
+  dialog.addEventListener('close',reset);
+  narrow.addEventListener('change',reset);
+}
 export function openSleeve(dialog:HTMLDialogElement,source:HTMLElement,book:HTMLElement){
   if(reduced.matches)return;
   const target=book.querySelector<HTMLElement>('.front .sleeve')!;

@@ -4,15 +4,26 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/anton/latin-400.css';
 import '../styles/site.css';
 import '../styles/motion.css';
-import { artist, releases, videos, number, date, asset } from '../catalog';
+import { artist, releases, videos, number, date, asset, releasePath, type Release } from '../catalog';
 import Cover from '../components/Cover.astro';
 import Music from '../components/Music.astro';
 import Icon from '../components/Icon.astro';
 const nav = ['Music', 'Video', 'Profile', 'Links'];
 const social = Object.entries(artist.links);
-const title = artist.name + ' | Official Website';
-const description = '熊本を拠点に活動するラッパー、Kazusaの公式サイト。最新リリース『'+releases[0].name+'』、全作品のトラックリスト、配信リンク、MV、プロフィール。';
-const url = Astro.site && new URL(asset('/'), Astro.site).href;
+export function getStaticPaths() {
+  return [
+    {params:{path:undefined}},
+    ...releases.map(release=>({params:{path:releasePath(release)},props:{release}}))
+  ];
+}
+interface Props { release?:Release }
+const {release}=Astro.props;
+const home=asset('/');
+const title = release ? release.name+' — '+artist.name : artist.name + ' | Official Website';
+const description = release ? 'Kazusa「'+release.name+'」。'+release.note : '熊本を拠点に活動するラッパー、Kazusaの公式サイト。最新リリース『'+releases[0].name+'』、全作品のトラックリスト、配信リンク、MV、プロフィール。';
+const root = Astro.site && new URL(home,Astro.site).href;
+const url = root && (release ? new URL(releasePath(release)+'/',root).href : root);
+const image = asset(release?.art ?? '/og.jpg');
 ---
 <!doctype html>
 <html lang="ja">
@@ -23,23 +34,23 @@ const url = Astro.site && new URL(asset('/'), Astro.site).href;
   <meta name="description" content={description}/>
   <meta name="theme-color" content="#101010"/>
   <link rel="icon" href={asset('/mark.svg')}/>
-  <link rel="preload" as="image" href={asset('/photos/kazusa.webp')}/>
+  <link rel="preload" as="image" href={asset(release?.art ?? '/photos/kazusa.webp')}/>
   {url && <link rel="canonical" href={url}/>}
   {url && <meta property="og:url" content={url}/>}
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="ja_JP"/>
   <meta property="og:title" content={title}/>
   <meta property="og:description" content={description}/>
-  <meta property="og:image" content={url ? new URL('og.jpg',url).href : asset('/og.jpg')}/>
-  <meta property="og:image:alt" content="Kazusa Official Website"/>
-  <meta name="twitter:card" content="summary_large_image"/>
+  <meta property="og:image" content={url ? new URL(image,url).href : image}/>
+  <meta property="og:image:alt" content={release ? 'Kazusa「'+release.name+'」ジャケット' : 'Kazusa Official Website'}/>
+  <meta name="twitter:card" content={release?'summary':'summary_large_image'}/>
   <script type="application/ld+json" set:html={JSON.stringify({
-    '@context':'https://schema.org', '@type':'MusicGroup',name:artist.name,url,
+    '@context':'https://schema.org', '@type':'MusicGroup',name:artist.name,url:root,
     genre:artist.genre,sameAs:[...Object.values(artist.links),artist.profile],
-    album:releases.map(r=>({'@type':'MusicAlbum',name:r.name,datePublished:r.date,numTracks:r.tracks.length}))
+    album:releases.map(r=>({'@type':'MusicAlbum',name:r.name,datePublished:r.date,numTracks:r.tracks.length,url:root && new URL(releasePath(r)+'/',root).href}))
   })}/>
 </head>
-<body>
+<body data-home={home}>
   <a class="skip" href="#music">作品一覧へ</a>
   <header>
     <a class="mark" href="#top" aria-label="Kazusa トップ"><img src={asset('/mark.svg')} width="48" height="48" alt=""/></a>

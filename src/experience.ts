@@ -1,5 +1,6 @@
 import {follow,releaseDrag,turn,resetFold} from './jacket';
-import {shiftLabel,clearFlight,openSleeve,turnPage} from './motion';
+import {shiftLabel,clearFlight,openSleeve,turnPage,enablePullDown} from './motion';
+import {linkedBook,showLink,closeLink} from './links';
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
@@ -75,25 +76,30 @@ function select(index: number, animate=true, speed=0) {
   get('#index').textContent = count(current);
   if (dialog.open) {
     dialog.scrollTop = 0;
+    showLink(current);
     if(change) turnPage(books[old],books[current],side);
   } else if(change) shiftLabel(picks,details[current],old,current,side);
 }
 select(0);
 
 let opener: HTMLElement;
-function openBook(i: number, button: HTMLElement) {
+function openBook(i: number, button: HTMLElement, direct=false) {
   opener = button;
   clearFlight();
   select(i,false);
   const source=button.querySelector<HTMLElement>('.sleeve') || cards[current];
+  delete dialog.dataset.pulled;
   dialog.showModal();
   dialog.scrollTop = 0;
-  openSleeve(dialog,source,books[current]);
+  showLink(current);
+  if(!direct) openSleeve(dialog,source,books[current]);
 }
 dialog.addEventListener('scroll',()=>{if(dialog.scrollTop)clearFlight()},{passive:true});
 window.addEventListener('resize',()=>{if(dialog.open)clearFlight()});
 dialog.onclose = () => {
+  if(dialog.open)return;
   clearFlight();
+  closeLink();
   const target = opener.closest('.release') ? details[current].querySelector('button')! :
     opener.closest('.rack') ? cards[current] : opener;
   target.focus({preventScroll:true});
@@ -120,6 +126,21 @@ all('[data-mode]').forEach(b => b.onclick = () => {
 picks.forEach((pick,i) => pick.onclick = () => select(i));
 cards.forEach((card,i) => card.onclick = () => i === current ? openBook(i,card) : select(i));
 
+function syncBook(){
+  const i=linkedBook();
+  if(i<0){
+    if(dialog.open)dialog.close();
+    return;
+  }
+  if(dialog.open)select(i,false);
+  else {
+    if(!history.state?.book)music.scrollIntoView({behavior:'instant'});
+    openBook(i,cards[i],true);
+  }
+}
+window.addEventListener('popstate',syncBook);
+syncBook();
+
 function swipe(area: HTMLElement, change:(step:number,speed:number)=>void, drag?:HTMLElement) {
   let startX=0, startY=0, pointer=-1, moved=false, gripX=.5, gripY=.5;
   const samples: {x:number,t:number}[]=[];
@@ -129,7 +150,7 @@ function swipe(area: HTMLElement, change:(step:number,speed:number)=>void, drag?
     samples.push({x:e.clientX,t:e.timeStamp});
   }
   area.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || (area !== rack && (e.target as Element).closest('a,button'))) return;
+    if (!e.isPrimary || e.button !== 0 || (area !== rack && (e.target as Element).closest('a,button,.book-head'))) return;
     if(drag) {
       const rect=drag.getBoundingClientRect();
       gripX=(e.clientX-rect.left)/rect.width;
@@ -177,6 +198,7 @@ function swipe(area: HTMLElement, change:(step:number,speed:number)=>void, drag?
 }
 swipe(rack,(step,speed)=>select(current+step,true,speed),rack);
 swipe(dialog,step=>select(current+step));
+enablePullDown(dialog);
 
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !mobile.hidden) {toggleMenu(false);menu.focus();return;}

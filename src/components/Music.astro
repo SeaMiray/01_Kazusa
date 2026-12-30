@@ -1,5 +1,5 @@
 ---
-import { releases, date, number, streams, asset } from '../catalog';
+import { releases, date, number, streams, asset, releasePath } from '../catalog';
 import Icon from './Icon.astro';
 import Cover from './Cover.astro';
 import Streams from './Streams.astro';
@@ -47,19 +47,26 @@ import Streams from './Streams.astro';
   </div>
   <dialog aria-labelledby="book-title">
     <div class="book-head">
-      <span id="book-title">Liner Notes</span>
-      <div><button data-page="-1" aria-label="前の作品へ"><Icon name="prev"/></button>
-      <button data-page="1" aria-label="次の作品へ"><Icon name="next"/></button>
-      <button id="close" aria-label="閉じる" autofocus><Icon name="close"/></button></div>
+      <button class="pull" tabindex="-1" aria-label="下に引くかタップして閉じる"></button>
+      <span id="book-title" tabindex="-1" autofocus>Liner Notes</span>
+      <div>
+        <button id="share" aria-label="作品を共有" title="作品を共有"><Icon name="share"/></button>
+        <button data-page="-1" aria-label="前の作品へ"><Icon name="prev"/></button>
+        <button data-page="1" aria-label="次の作品へ"><Icon name="next"/></button>
+        <button id="close" aria-label="閉じる"><Icon name="close"/></button>
+      </div>
+      <output id="share-status" hidden></output>
+      <input id="share-url" aria-label="共有用URL" readonly hidden/>
     </div>
     <div class="spread">
     {releases.map(r=>{
       const other = releases.findIndex(o=>o.id===r.related);
-      return <article class="book" data-kind={r.type} hidden>
+      return <article class="book" data-kind={r.type} data-path={asset('/'+releasePath(r)+'/')} hidden>
         <div class="front">
           <Cover release={r}/>
           <div><small>{r.type} &nbsp; / &nbsp; {date(r.date)}</small>
-          <h3>{r.name}</h3></div>
+          <h3>{r.name}</h3>
+          {r.type==='Single' && <small class="credit">Prod. {r.tracks[0].producer}</small>}</div>
           <Streams release={r}/>{r.type==='Album' && <p class="book-note">{r.note}</p>}
         </div>
         <div class="tracks">
@@ -70,8 +77,8 @@ import Streams from './Streams.astro';
             {t.video && <a class="mv" href={t.video} target="_blank" rel="noopener" aria-label={t.name+' MV'}>MV<Icon name="out"/></a>}
             {Object.entries(streams(r,t)).map(([name,href])=><a href={href} target="_blank" rel="noopener" title={name} aria-label={t.name+' を'+name+'で聴く'}><Icon name={name}/></a>)}
           </li>)}</ol>
-          {r.type==='Single' && <p class="book-note">{r.note}</p>}
-          {other>=0 && <button data-related={other}><small>Related {releases[other].type}</small><strong>{releases[other].name}</strong><Icon name="next"/></button>}
+          {r.type==='Single' && <p class="book-note">{r.note.split(/(?<=。)/).map(line=><span>{line}</span>)}</p>}
+          {other>=0 && <button data-related={other}><Cover release={releases[other]}/><small>Related {releases[other].type}</small><strong>{releases[other].name}</strong><Icon name="next"/></button>}
         </div>
       </article>
     })}

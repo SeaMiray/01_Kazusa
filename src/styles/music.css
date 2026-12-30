@@ -78,10 +78,24 @@
 .row svg {transition:transform .35s}
 dialog {position:fixed;margin:auto;border:0;width:min(1080px,93vw);max-width:none;max-height:90vh;max-height:90dvh;color:var(--ink);background:var(--paper);padding:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 dialog::backdrop {background:#000c;backdrop-filter:blur(8px)}
+dialog[data-pulled]:not([open]) {visibility:hidden}
 
 .book-head {position:sticky;top:0;padding:7px 14px 7px 28px;background:var(--paper);border-bottom:var(--hair);z-index:3}
 .book-head button {width:46px;height:46px}
+.book-head .pull {display:none}
 .book-head svg {width:21px}
+#share {margin-right:18px}
+#share svg {width:18px}
+#share-status,#share-url {
+  position:absolute;right:18px;top:calc(100% + 8px);background:#262624;color:var(--ink);
+  padding:13px 16px;letter-spacing:.04em;border:var(--hair);
+  box-shadow:0 6px 24px #0006;
+}
+#share-status {font:12px/1.5 sans-serif}
+#share-url {width:min(370px,90%);font-size:16px}
+.credit {display:none}
+#book-title {outline:none}
+.tracks .book-note span {display:block}
 #close {margin-left:18px}
 .book-head button:hover {background:#fff1;border-radius:50%}
 .spread {display:grid;grid-template-columns:minmax(0,1fr)}
@@ -110,8 +124,11 @@ dialog::backdrop {background:#000c;backdrop-filter:blur(8px)}
 .tracks a:hover {transform:scale(1.12)}
 .tracks .mv {font-size:12px;gap:3px;border:1px solid;border-radius:20px;height:30px;margin-right:8px}
 .tracks .mv svg {width:10px}
-.tracks button {margin-top:30px;display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;gap:8px}
-.tracks button small {grid-column:1/-1;font-size:10px}
+.tracks button {margin-top:26px;display:grid;grid-template-columns:50px 1fr auto;align-items:center;width:100%;gap:4px 16px}
+.tracks button .sleeve {grid-area:1/1/3/2}
+.tracks button small {grid-column:2;font-size:10px;align-self:end}
+.tracks button strong {align-self:start;font-weight:540;line-height:1.3}
+.tracks button svg {grid-area:1/3/3/4;width:20px}
 .tracks button:hover strong {text-decoration:underline}
 @media(min-width:741px) and (max-height:800px) {
   #music {padding-top:4.6svh}
@@ -176,22 +193,39 @@ dialog::backdrop {background:#000c;backdrop-filter:blur(8px)}
   .row svg {grid-column:3;grid-row:1/3;width:19px}
   .row>span:not(.sleeve) {display:none}
   dialog {width:100%;margin:auto auto 0;max-height:93dvh}
-  .book {display:block;min-height:min(860px,calc(93dvh - 55px))}
-  .book[data-kind="Single"] .tracks {padding-block:clamp(25px,5svh,65px)}
-  .book[data-kind="Single"] .tracks button {margin-top:clamp(30px,6svh,72px)}
-  .tracks .book-note {display:block;font-size:12px;margin:18px 0 0;line-height:1.85}
-  .book-head {padding:4px 10px 4px 19px;font-size:10px}
-  .front {display:grid;grid-template-columns:28% minmax(0,1fr);gap:17px;text-align:left;padding:22px 5%;background:#191919}
+  .book {display:flex;flex-direction:column;min-height:calc(93dvh - 69px)}
+  .book[data-kind="Single"] .front {
+    flex:1;display:flex;gap:0;text-align:center;
+    background:linear-gradient(180deg,#191918,#141413);
+    padding-block:clamp(26px,4svh,54px) 18px;
+  }
+  .book[data-kind="Single"] .front>.sleeve {width:min(61vw,33svh,340px);margin-bottom:clamp(20px,3svh,36px)}
+  .book[data-kind="Single"] h3 {font-size:clamp(26px,7.8vw,40px);margin:10px 0}
+  .credit {display:block;text-transform:none;letter-spacing:.04em}
+  .book[data-kind="Single"] .streams {margin-top:clamp(12px,2.6svh,28px)}
+  .book[data-kind="Single"] .tracks {padding-top:clamp(22px,3.7svh,44px)}
+  .book[data-kind="Single"] .tracks :is(h4,ol) {display:none}
+  .book[data-kind="Single"] .tracks button {margin-top:clamp(22px,3.7svh,44px);padding-top:22px;border-top:var(--hair)}
+  .tracks .book-note {display:block;font-size:13px;margin:0 auto;line-height:2;text-align:center;text-wrap:balance}
+  .book-head {padding:18px 10px 4px 19px;font-size:10px;touch-action:pinch-zoom;user-select:none;cursor:grab}
+  .book-head .pull {display:flex;position:absolute;inset:0 0 auto;width:100%;height:20px;cursor:grab;background:none}
+  .pull:before {content:'';width:36px;height:3px;background:#fff5;border-radius:2px}
+  .book-head:active {cursor:grabbing}
+  dialog[open]::backdrop {opacity:var(--shade,1)}
+  #share,#close {margin:0}
+  .book-head button {width:44px}
+  .front {display:grid;grid-template-columns:25% minmax(0,1fr);gap:12px 18px;text-align:left;padding:20px 5.5% 12px;background:#191919}
   .front>.sleeve {width:100%;margin:0}
   .front small {font-size:10px}
   .front h3 {font-size:clamp(21px,6.15vw,26px);margin-bottom:0}
   .front .streams {grid-column:1/-1}
-  .tracks {background:linear-gradient(#0006,transparent 20px);padding:27px 5.5% 40px}
-  .tracks li {min-height:clamp(56px,6.75svh,63px)}
-  .tracks li>div {font-size:13px}
+  .tracks {background:linear-gradient(#0006,transparent 20px);padding:24px 5.5% max(32px,env(safe-area-inset-bottom))}
+  .tracks li {min-height:clamp(56px,6.75svh,66px)}
+  .tracks li>div {font-size:14px}
   .tracks li>span {margin-right:10px;font-size:10px}
   .tracks .mv {margin-right:0}
-  .tracks h4 {font-size:23px}
+  .tracks h4 {font-size:23px;margin-bottom:16px}
+  .tracks button {font-size:15px}
 }
 @media(max-width:365px){
   .streams a,.front .streams a {font-size:11px}
