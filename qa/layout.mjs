@@ -29,6 +29,12 @@ for(const agent of [chromium,webkit]){
     test(near(box('.identity p').left,box('.latest').left),'left');
     test(near(box('.scene').right,box('.hero-bottom').right),'right');
     test(near(box('#profile article').left,box('.networks').left),'footer');
+    test(gap('#profile h2','.profile-heading small')>8,'profile heading');
+    test(gap('#profile figure','#profile article')>16,'profile columns');
+    test(gap('.print-label','.wind')>=7,'photo controls');
+    for (const line of document.querySelectorAll('#profile blockquote span')){
+      test(line.offsetHeight<=parseFloat(getComputedStyle(line).lineHeight)+1,'quote wrap');
+    }
     test(gap('.film-info h3','.play')>10,'film title clearance');
     test(gap('.screen','.soundtrack')>10,'film credits');
     test(box('.watch').bottom<=box('.screen').bottom-12,'film link');

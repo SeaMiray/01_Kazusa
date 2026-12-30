@@ -7,6 +7,7 @@ import '../styles/motion.css';
 import { artist, releases, number, date, asset, releasePath, type Release } from '../catalog';
 import Cover from '../components/Cover.astro';
 import Music from '../components/Music.astro';
+import Profile from '../components/Profile.astro';
 import Video from '../components/Video.astro';
 import Icon from '../components/Icon.astro';
 const nav = ['Music', 'Video', 'Profile', 'Links'];
@@ -86,15 +87,7 @@ const image = asset(release?.art ?? '/og.jpg');
     </section>
     <Music/>
     <Video/>
-    <section id="profile">
-      <div><h2>Profile</h2><figure><img class="portrait" src={asset('/photos/tram.webp')} width="1600" height="1067" loading="lazy" alt="夜の熊本市電の窓と乗客"/><figcaption>熊本市電　Photo by Christian Chen</figcaption></figure></div>
-      <article>
-        <h3>{artist.name}</h3>
-        <small>{artist.genre} &nbsp; / &nbsp; {artist.location}</small>
-        {artist.bio.map(p=><p>{p}</p>)}
-        <a href={artist.profile} target="_blank" rel="noopener">TuneCore Japan <Icon name="out"/></a>
-      </article>
-    </section>
+    <Profile/>
   </main>
   <footer id="links">
     <div><h2>Links</h2></div>

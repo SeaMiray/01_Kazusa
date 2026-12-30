@@ -115,8 +115,8 @@ async function run(width,height,label) {
   await settle();
   for(const section of ['video','profile','links']) {
     await at('#'+section).evaluate(el=>el.scrollIntoView({behavior:'instant'}));
-    await settle(section==='video'?2250:1000);
-    if(section==='video') await shot(section);
+    await settle(section==='video'?2250:1450);
+    if(section!=='links') await shot(section);
   }
   await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await settle();

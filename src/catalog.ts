@@ -5,9 +5,10 @@ export const artist = {
   name: 'Kazusa',
   location: 'Kumamoto, Japan',
   genre: 'Hip Hop / Rap',
+  quote: ['誰もいない場所から始まり、','誰にも教わらずここまで来た。'],
   bio: [
-    '熊本市出身のラッパー。独学で音楽を始め、地元・熊本でライブやイベントの企画に取り組む。',
-    '2026年、初のアルバム『Tightrope』を発表。「桜山」から「金の林檎」までの8曲に、日々の葛藤と、それでも上を目指す思いを刻む。'
+    ['熊本市生まれのラッパー。音楽は独学。','地元でライブを重ね、イベントも自ら企画する。'],
+    ['「KUROKAMI」は作詞も作曲も、プロデュースも自身で手がけた。','2026年、初のアルバム『Tightrope』を発表。','日々の葛藤と、上を目指す思いを8曲に込めた。']
   ],
   links: {
     Instagram: 'https://www.instagram.com/kazusa_official_/',

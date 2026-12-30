@@ -1,5 +1,6 @@
 @import './music.css';
 @import './video.css';
+@import './profile.css';
 :root {
   color-scheme:dark;
   --paper:#101010;
@@ -80,14 +81,9 @@ h1 {font:400 min(17.8cqw,34svh)/.99 var(--display);margin-left:-.035em;letter-sp
 .round {width:49px;height:49px;justify-content:center;transition:opacity .35s,transform .35s}
 .round:active {transform:scale(.92)}
 .round svg {width:21px}
-#profile article a,.end a {display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:14px}
-#profile svg,.end svg {width:16px}
-#profile,footer {display:grid;grid-template-columns:var(--columns);gap:7vw var(--column-gap);margin:0 var(--gutter);padding:9vw 0}
-#profile figcaption {margin-top:12px;color:var(--muted);font-size:11px;letter-spacing:.06em}
-.portrait {width:100%;height:auto;margin-top:40px}
-#profile h3 {font-weight:400;font-size:clamp(28px,2.8vw,65px);line-height:1.2;letter-spacing:-.045em;margin-bottom:6px}
-#profile p {font-size:clamp(14px,1.05vw,18px);line-height:2.15;letter-spacing:.05em;max-width:33em;margin:1.6em 0 0}
-#profile article a {margin-top:24px;border-bottom:var(--rule)}
+.end a {display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:14px}
+.end svg {width:16px}
+footer {display:grid;grid-template-columns:var(--columns);gap:7vw var(--column-gap);margin:0 var(--gutter);padding:9vw 0}
 footer {border-top:var(--rule);padding-block:7vw 26px}
 .networks a {display:flex;align-items:center;border-bottom:var(--rule);gap:22px;font-size:clamp(22px,2vw,40px);letter-spacing:-.035em;padding:.64em 0}
 .networks a svg {width:20px}
@@ -135,9 +131,8 @@ footer {border-top:var(--rule);padding-block:7vw 26px}
   .latest {text-align:left}
   .listen {font-size:13px;gap:8px}
   .scroll {display:none}
-  #profile,footer {display:block;padding:55px 0}
-  #profile article,.networks {margin-top:40px}
-  #profile small {font-size:10px}
+  footer {display:block;padding:55px 0}
+  .networks {margin-top:40px}
   footer {padding-bottom:20px}
   .networks a {padding:16px 0}
   .end {margin-top:50px}

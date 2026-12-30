@@ -1,0 +1,53 @@
+---
+import {artist, asset, number, releases} from '../catalog';
+import Icon from './Icon.astro';
+
+const photographs = [
+  {id:'kurokami', description:'カウンターに片腕を預け、こちらを見つめる姿'},
+  {id:'tram', description:'夜の熊本市電の窓と乗客'},
+  {id:'remix', description:'ステージでマイクを握るふたり'},
+].map(photo=>{
+  const index=releases.findIndex(r=>r.id===photo.id);
+  const release=releases[index];
+  return {...photo, index, src:release?.art ?? '/photos/tram.webp', title:release?.name ?? '熊本市電'};
+});
+---
+<section id="profile" aria-labelledby="profile-title">
+  <div class="profile-heading">
+    <h2 id="profile-title">Profile</h2>
+    <small>{artist.location}</small>
+  </div>
+  <figure aria-label="Kazusaの写真と作品">
+    <button class="viewfinder" type="button" aria-label="次の写真へ" aria-describedby="print-caption print-help">
+      {photographs.map((photo,i)=>
+        <span class="print" data-photo={photo.id} aria-hidden={i!==0?'true':'false'}>
+          <img src={asset(photo.src)} alt={photo.description} draggable="false" loading="lazy"/>
+        </span>
+      )}
+    </button>
+    <span id="print-help" class="photo-description">横にスワイプ、または左右の矢印キーで写真を切り替えます。写真かスペースキーを押し続けると全体を表示します。</span>
+    <figcaption>
+      <div id="print-caption" aria-live="polite" aria-atomic="true">
+        {photographs.map((photo,i)=>
+          <div class="print-label" hidden={i!==0}>
+            <small>{number(i+1)} <span>/ {number(photographs.length)}</span></small>
+            <span class="photo-description">{photo.description}</span>
+            {photo.index>=0 ?
+              <button data-open={photo.index} aria-haspopup="dialog" aria-label={photo.title+' の作品情報を開く'}>{photo.id==='remix' ? 'KUROKAMI (Remix)' : photo.title}<Icon name="plus"/></button> :
+              <span>{photo.title}　Photo by Christian Chen</span>}
+          </div>
+        )}
+      </div>
+      <div class="wind">
+        <button aria-label="前の写真" data-wind="-1"><Icon name="prev"/></button>
+        <button aria-label="次の写真" data-wind="1"><Icon name="next"/></button>
+      </div>
+    </figcaption>
+  </figure>
+  <article aria-labelledby="profile-name">
+    <h3 id="profile-name">{artist.name}</h3>
+    <blockquote cite={artist.profile}>{artist.quote.map(line=><span>{line}</span>)}</blockquote>
+    <div class="biography">{artist.bio.map(p=><p>{p.map(sentence=><span>{sentence}</span>)}</p>)}</div>
+    <a href={artist.profile} target="_blank" rel="noopener" aria-label="TuneCore Japanで引用元のプロフィールを見る（新しいタブ）">TuneCore Japan <Icon name="out"/></a>
+  </article>
+</section>

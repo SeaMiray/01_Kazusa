@@ -2,6 +2,7 @@ import {follow,releaseDrag,turn,resetFold} from './jacket';
 import {shiftLabel,clearFlight,openSleeve,turnPage,enablePullDown} from './motion';
 import {linkedBook,showLink,closeLink} from './links';
 import './glass';
+import './profile';
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
@@ -92,7 +93,7 @@ function openBook(i: number, button: HTMLElement, direct=false) {
   if(button.dataset.track!=null){
     books[i].querySelectorAll('li')[Number(button.dataset.track)]?.classList.add('film-track');
   }
-  const source=button.querySelector<HTMLElement>('.sleeve') || cards[current];
+  const source=button.querySelector<HTMLElement>('.sleeve') || button.closest('figure')?.querySelector<HTMLElement>('.print[aria-hidden="false"]') || cards[current];
   delete dialog.dataset.pulled;
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -207,7 +208,7 @@ enablePullDown(dialog);
 
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !mobile.hidden) {toggleMenu(false);menu.focus();return;}
-  if (e.altKey || e.ctrlKey || e.metaKey || !mobile.hidden) return;
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !mobile.hidden) return;
   const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
   if (!step) return;
   const rect = music.getBoundingClientRect();
