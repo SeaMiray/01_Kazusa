@@ -24,8 +24,8 @@ for(const agent of [chromium,webkit]){
     await p.click('[data-pick="3"]');
     assert.equal(await p.locator('.release:visible h3').innerText(),'金の林檎');
     await p.locator('#links').scrollIntoViewIfNeeded();
-    await p.click('.credits summary');
-    assert.equal(await p.locator('.credits[open] a').count(),3);
+    await p.click('.credits');
+    assert.equal(await p.locator('.sources:visible a').count(),3);
     await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
     assert.deepEqual(errors,[]);
     console.log(agent.name(),'offline OK',urls.length,'links');

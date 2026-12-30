@@ -34,12 +34,6 @@
   .hero-bottom {animation:up .64s .53s var(--ease) backwards}
   .mark {animation:print .52s .1s var(--ease) backwards}
   .music-heading.seen h2 {animation:word .72s var(--ease) backwards}
-  .networks a {border-bottom-color:transparent;position:relative}
-  .networks a:after {content:"";position:absolute;inset:auto 0 0;height:1px;background:#ffffff36;transform-origin:left}
-  .networks.seen a:after {animation:rule-in .8s var(--ease) backwards}
-  .networks.seen a:nth-child(2):after {animation-delay:60ms}
-  .networks.seen a:nth-child(3):after {animation-delay:120ms}
-  .networks.seen a:nth-child(4):after {animation-delay:180ms}
   dialog {transition:opacity .16s ease-out,display .16s allow-discrete,overlay .16s allow-discrete}
   dialog::backdrop {transition:opacity .16s ease-out,display .16s allow-discrete,overlay .16s allow-discrete}
   dialog:not([open]) {opacity:0;pointer-events:none}

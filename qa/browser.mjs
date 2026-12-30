@@ -105,7 +105,8 @@ async function run(width,height,label) {
     await event('touchStart',0);
     for (let i=10;i<=110;i+=10) await event('touchMove',i);
     await event('touchEnd');
-    await p.waitForTimeout(120);
+    // The browser can deliver touchend a frame later when several viewports are rendering.
+    await at('.release:not([hidden]) h3').filter({hasText:'KUROKAMI (Remix $nowD)'}).waitFor();
   } else {
     await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-116,y,{steps:12});await p.mouse.up();
   }
@@ -115,8 +116,8 @@ async function run(width,height,label) {
   await settle();
   for(const section of ['video','profile','links']) {
     await at('#'+section).evaluate(el=>el.scrollIntoView({behavior:'instant'}));
-    await settle(section==='video'?2250:1450);
-    if(section!=='links') await shot(section);
+    await settle(section==='video'?2250:section==='links'?2650:1450);
+    await shot(section);
   }
   await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await settle();

@@ -1,0 +1,48 @@
+---
+import {artist, releases, asset} from '../catalog';
+import Icon from './Icon.astro';
+
+const moon=releases.findIndex(r=>r.id==='moon');
+const credits=[
+  ['本人写真・ジャケット', 'Kazusa / TuneCore Japan', artist.profile],
+  ['熊本市電', 'Christian Chen', 'https://unsplash.com/photos/uuwiyMwt9S0'],
+  ['雨の窓', 'Darth Liu', 'https://unsplash.com/photos/raindrops-on-a-window-overlooking-a-city-PP9Q3vzUpLQ'],
+];
+---
+<footer id="links" aria-label="Links">
+  <div class="nocturne">
+    <button class="moonrise" data-open={moon} aria-label={releases[moon].name+' の作品情報を開く'} aria-haspopup="dialog">
+      <span class="moon-print">
+        <img src={asset(releases[moon].art)} alt="" width="800" height="800" draggable="false" loading="lazy"/>
+        <span class="moonlight"></span>
+      </span>
+      <span class="moon-title">{releases[moon].name}<Icon name="plus"/></span>
+    </button>
+    <span class="refrain" aria-hidden="true">{artist.refrain.map(word=><span>{word}</span>)}</span>
+  </div>
+  <div class="destinations">
+    <nav class="networks" aria-labelledby="links-title">
+      <h2 id="links-title">Links</h2>
+      {Object.entries(artist.links).map(([name,href],i)=>
+        <a href={href} target="_blank" rel="noopener" style={'--order:'+i}>
+          <Icon name={name}/><span>{name}</span><Icon name="out"/>
+          <svg class="string" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 600 32">
+            <path d="M0 16H600" vector-effect="non-scaling-stroke" stroke="currentColor" fill="none"/>
+          </svg>
+        </a>
+      )}
+    </nav>
+    <section class="sources" id="sources" aria-labelledby="credit-title" hidden>
+      <h2 id="credit-title" tabindex="-1">Credits</h2>
+      {credits.map(([title,credit,url],i)=>
+        <a href={url} target="_blank" rel="noopener" style={'--order:'+i}>
+          <span><small>{title}</small>{credit}</span><Icon name="out"/>
+        </a>)}
+    </section>
+  </div>
+  <div class="end">
+    <small>© {new Date().getFullYear()} {artist.name}</small>
+    <button class="credits" aria-controls="sources" aria-expanded="false">Credits <Icon name="plus"/></button>
+    <a href="#top" class="back-top">Back to top <Icon name="next"/></a>
+  </div>
+</footer>

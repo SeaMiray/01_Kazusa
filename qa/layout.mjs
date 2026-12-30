@@ -29,6 +29,17 @@ for(const agent of [chromium,webkit]){
     test(near(box('.identity p').left,box('.latest').left),'left');
     test(near(box('.scene').right,box('.hero-bottom').right),'right');
     test(near(box('#profile article').left,box('.networks').left),'footer');
+    const moon=box('.moon-print'),night=box('.moonrise');
+    test(moon.width>=185 && near(moon.width,moon.height),'night artwork');
+    test(box('.refrain').width<=parseFloat(getComputedStyle(el('.refrain')).lineHeight)+1 && box('.refrain').top>=night.top+4,'vertical type');
+    test(gap('.refrain','.moon-title')>7,'title clearance');
+    test(gap('.end small','.credits')>5 && gap('.credits','.back-top')>5,'footer controls');
+    test([...document.querySelectorAll('.networks a')].every(a=>a.offsetHeight>=44 && a.scrollWidth<=a.clientWidth+1),'link size');
+    const end=box('.end').top;
+    el('.credits').click();
+    test(near(end,box('.end').top)&&near(box('.sources').left,box('.networks').left),'credits jump');
+    test(el('.sources').scrollWidth<=el('.sources').clientWidth+1,'credit width');
+    el('.credits').click();
     test(gap('#profile h2','.profile-heading small')>8,'profile heading');
     test(gap('#profile figure','#profile article')>16,'profile columns');
     test(gap('.print-label','.wind')>=7,'photo controls');

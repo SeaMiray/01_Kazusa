@@ -4,6 +4,7 @@ export const asset = (path: string) => base + path;
 export const artist = {
   name: 'Kazusa',
   location: 'Kumamoto, Japan',
+  refrain: ['想い。','歌い。','伝える。'],
   genre: 'Hip Hop / Rap',
   quote: ['誰もいない場所から始まり、','誰にも教わらずここまで来た。'],
   bio: [

@@ -3,6 +3,7 @@ import {shiftLabel,clearFlight,openSleeve,turnPage,enablePullDown} from './motio
 import {linkedBook,showLink,closeLink} from './links';
 import './glass';
 import './profile';
+import {returnToCover} from './outro';
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
@@ -35,10 +36,15 @@ all<HTMLAnchorElement>('a[href^="#"]').forEach(link => link.addEventListener('cl
   const target = document.getElementById(link.hash.slice(1));
   if (!target) return;
   e.preventDefault();
-  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  target.tabIndex = -1;
-  target.focus({preventScroll:true});
-  target.scrollIntoView({behavior:reduced.matches ? 'instant' : 'smooth'});
+  const homecoming=link.classList.contains('back-top');
+  const go=()=>{
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({behavior:reduced.matches || homecoming ? 'instant' : 'smooth'});
+  };
+  if(homecoming)returnToCover(go);
+  else go();
 }));
 matchMedia('(max-width: 740px)').addEventListener('change', () => toggleMenu(false));
 
@@ -93,7 +99,7 @@ function openBook(i: number, button: HTMLElement, direct=false) {
   if(button.dataset.track!=null){
     books[i].querySelectorAll('li')[Number(button.dataset.track)]?.classList.add('film-track');
   }
-  const source=button.querySelector<HTMLElement>('.sleeve') || button.closest('figure')?.querySelector<HTMLElement>('.print[aria-hidden="false"]') || cards[current];
+  const source=button.querySelector<HTMLElement>('.sleeve, .moon-print') || button.closest('figure')?.querySelector<HTMLElement>('.print[aria-hidden="false"]') || cards[current];
   delete dialog.dataset.pulled;
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -252,4 +258,4 @@ syncScroll();
 const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) {entry.target.classList.add('seen');reveal.unobserve(entry.target);}
 }),{threshold:0.1});
-all('.music-heading, #profile article, #profile figure, .networks').forEach(node=>reveal.observe(node));
+all('.music-heading, #profile article, #profile figure, .nocturne, .networks').forEach(node=>reveal.observe(node));

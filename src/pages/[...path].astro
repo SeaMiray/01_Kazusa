@@ -7,6 +7,7 @@ import '../styles/motion.css';
 import { artist, releases, number, date, asset, releasePath, type Release } from '../catalog';
 import Cover from '../components/Cover.astro';
 import Music from '../components/Music.astro';
+import Links from '../components/Links.astro';
 import Profile from '../components/Profile.astro';
 import Video from '../components/Video.astro';
 import Icon from '../components/Icon.astro';
@@ -72,7 +73,7 @@ const image = asset(release?.art ?? '/og.jpg');
       </figure>
       <div class="identity">
         <div class="name-mask"><h1>{artist.name}</h1></div>
-        <p lang="ja"><span>想い。</span><span>歌い。</span><span>伝える。</span><span>熊本生まれの表現者</span></p>
+        <p lang="ja">{artist.refrain.map(part=><span>{part}</span>)}<span>熊本生まれの表現者</span></p>
       </div>
       <div class="hero-bottom">
         <div class="feature">
@@ -89,17 +90,7 @@ const image = asset(release?.art ?? '/og.jpg');
     <Video/>
     <Profile/>
   </main>
-  <footer id="links">
-    <div><h2>Links</h2></div>
-    <div class="networks">
-      {social.map(([name,href])=><a href={href} target="_blank" rel="noopener"><Icon name={name}/>{name}<Icon name="out"/></a>)}
-    </div>
-    <div class="end"><small>© {new Date().getFullYear()} Kazusa</small><details class="credits"><summary>Credits</summary><div class="sources">
-      <p>Tram — <a href="https://unsplash.com/photos/uuwiyMwt9S0" target="_blank" rel="noopener">Christian Chen</a></p>
-      <p>Rain — <a href="https://unsplash.com/photos/raindrops-on-a-window-overlooking-a-city-PP9Q3vzUpLQ" target="_blank" rel="noopener">Darth Liu</a></p>
-      <p>本人写真・ジャケット — <a href={artist.profile} target="_blank" rel="noopener">Kazusa / TuneCore Japan</a></p>
-    </div></details><a href="#top">Back to top <Icon name="next"/></a></div>
-  </footer>
+  <Links/>
   <script src="../experience.ts"></script>
 </body>
 </html>

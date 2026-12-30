@@ -2,7 +2,7 @@
 
 熊本を拠点に活動するラッパー、Kazusaの公式サイト。AstroとTypeScriptで構築しています。
 
-[公式サイト](https://01-kazusa.pages.dev/) ・ [Music](https://01-kazusa.pages.dev/#music) ・ [Video](https://01-kazusa.pages.dev/#video) ・ [Profile](https://01-kazusa.pages.dev/#profile) ・ [Tightrope](https://01-kazusa.pages.dev/music/tightrope/)
+[公式サイト](https://01-kazusa.pages.dev/) ・ [Music](https://01-kazusa.pages.dev/#music) ・ [Video](https://01-kazusa.pages.dev/#video) ・ [Profile](https://01-kazusa.pages.dev/#profile) ・ [Links](https://01-kazusa.pages.dev/#links) ・ [Tightrope](https://01-kazusa.pages.dev/music/tightrope/)
 
 ## 開発
 
@@ -18,6 +18,7 @@ npm run dev
 - ジャケットの描画は [src/jacket.ts](src/jacket.ts)、操作は [src/experience.ts](src/experience.ts)、見開きの演出は [src/motion.ts](src/motion.ts) で調整できます。
 - [Video](src/components/Video.astro) は [雨粒の動き](src/glass.ts) と [映像の構図](src/styles/video.css) を分けて管理しています。MVを追加する際は catalog.ts の videos に収録作品のIDとYouTubeのURLを登録し、対応する曲の video にも同じURLを設定すると曲番が表示されます。still はサイト用の雨のレイヤーに使用する写真です。
 - [Profile](src/components/Profile.astro) の写真は作品IDと熊本市電の写真で構成しています。[写真の操作](src/profile.ts) は横スワイプ、タップ、長押し、左右キー、スペースキーに対応します。引用は [TuneCore JapanのKazusaのプロフィール](https://www.tunecore.co.jp/artists?id=1125266) に掲載された一節です。文章の編集時は catalog.ts の artist.quote と artist.bio を分けて管理してください。
+- [Links](src/components/Links.astro) の4つのリンクはヘッダーと同じ artist.links から生成します。表紙と最後の一節は artist.refrain で共通です。最後のジャケットには作品ID moon の「荒城の月」を使用しています。[罫線の揺れと表紙へ戻る動き](src/outro.ts) は無音です。
 - 写真とジャケットのクレジットはサイト末尾の Credits、書体とアイコンのライセンスは [public/licenses](public/licenses) にあります。
 
 ## ビルドと自動公開
@@ -48,4 +49,5 @@ node qa/touch.mjs
 node qa/booklet.mjs
 node qa/video.mjs
 node qa/profile.mjs
+node qa/links.mjs
 ```
