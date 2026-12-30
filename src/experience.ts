@@ -1,6 +1,7 @@
 import {follow,releaseDrag,turn,resetFold} from './jacket';
 import {shiftLabel,clearFlight,openSleeve,turnPage,enablePullDown} from './motion';
 import {linkedBook,showLink,closeLink} from './links';
+import './glass';
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
@@ -87,6 +88,10 @@ function openBook(i: number, button: HTMLElement, direct=false) {
   opener = button;
   clearFlight();
   select(i,false);
+  dialog.querySelector('.film-track')?.classList.remove('film-track');
+  if(button.dataset.track!=null){
+    books[i].querySelectorAll('li')[Number(button.dataset.track)]?.classList.add('film-track');
+  }
   const source=button.querySelector<HTMLElement>('.sleeve') || cards[current];
   delete dialog.dataset.pulled;
   dialog.showModal();
@@ -213,7 +218,7 @@ window.addEventListener('keydown', e => {
 });
 
 const scene = get('.scene');
-const film = get('.film');
+const films = all('.film');
 const navLinks = all<HTMLAnchorElement>('header nav a');
 const sections = navLinks.map(a=>get(a.hash));
 let sectionIndex=-1;
@@ -232,7 +237,7 @@ function syncScroll() {
   const video=frames[1];
   if(video.bottom>0 && video.top<innerHeight){
     const amount=(video.top+video.height*.5-innerHeight*.5)/(innerHeight+video.height);
-    film.style.setProperty('--rain',reduced.matches?'0px':(-amount*video.height*.095)+'px');
+    films.forEach(f=>f.style.setProperty('--drift',reduced.matches?'0px':(-amount*video.height*.048)+'px'));
   }
   header.classList.toggle('pinned', scrollY > 45);
   if (scrollY < innerHeight * 1.2) scene.style.setProperty('--parallax',reduced.matches ? '0px' : (scrollY * .085) + 'px');
@@ -246,4 +251,4 @@ syncScroll();
 const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) {entry.target.classList.add('seen');reveal.unobserve(entry.target);}
 }),{threshold:0.1});
-all('.music-heading, .film-info, #profile article, #profile figure, .networks').forEach(node=>reveal.observe(node));
+all('.music-heading, #profile article, #profile figure, .networks').forEach(node=>reveal.observe(node));

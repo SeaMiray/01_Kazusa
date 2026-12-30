@@ -1,0 +1,154 @@
+#video {
+  --air:clamp(24px,4svh,60px);
+  background:#0a0a0a;
+  padding:clamp(34px,5.5svh,86px) var(--gutter) clamp(46px,7svh,100px);
+  border-block:var(--rule);
+}
+.film {position:relative;margin-top:var(--air)}
+#video h2 {width:max-content}
+.running-time {
+  position:absolute;right:0;bottom:calc(100% + var(--air) + .5em);
+  display:flex;align-items:center;gap:16px;font-size:12px;
+}
+.running-time:before {content:'';width:52px;height:1px;background:#fff5}
+.screen {
+  display:flex;align-items:flex-end;position:relative;isolation:isolate;
+  height:clamp(360px,min(42vw,56svh),900px);padding:clamp(32px,min(5vw,6svh),90px);
+  background:#111;touch-action:pan-y pinch-zoom;user-select:none;
+  -webkit-touch-callout:none;
+}
+.negative,.negative:after,.negative img,.glass {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.negative {overflow:hidden;isolation:isolate;z-index:-1;background:#111}
+.negative .rain {
+  object-position:50% 68%;filter:grayscale(1) brightness(.68) contrast(1.12);
+  scale:1.1;translate:0 var(--drift,0);
+}
+.negative .reflection {
+  --print:grayscale(1) brightness(.77) contrast(1.42);
+  left:auto;right:-11%;width:87%;max-width:none;object-position:50% 48%;
+  filter:var(--print);
+  mask-image:linear-gradient(90deg,transparent,#000 38%);
+}
+.glass {filter:grayscale(1) contrast(1.55) brightness(.64);opacity:.43}
+.negative:after {
+  content:'';
+  background:
+    linear-gradient(90deg,#04040480,transparent 72%),
+    linear-gradient(0deg,#000b,transparent 55%),
+    radial-gradient(ellipse 67% 96% at 64% 43%,transparent 28%,#0006 90%);
+}
+.film-info {position:relative}
+.film-info h3 {
+  font:400 clamp(50px,min(7.2vw,11svh),168px)/1.12 var(--display);
+  margin:0 0 clamp(20px,3.6svh,54px) -.03em;letter-spacing:-.022em;
+}
+.watch,.play,.soundtrack,.film-credit {display:flex;align-items:center}
+.watch {gap:15px;font-size:clamp(14px,1.05vw,20px);font-weight:500}
+.watch>.icon {width:16px;margin-left:-7px}
+.play {
+  width:clamp(48px,4.2vw,76px);aspect-ratio:1;justify-content:center;
+  border-radius:50%;border:1px solid #fff9;position:relative;
+}
+.play svg {width:33%;margin-left:3%}
+.film-credit {justify-content:space-between;gap:16px;margin-top:clamp(22px,3.4svh,50px)}
+.film-credit small {display:block;font-size:clamp(10px,.78vw,14px);color:#aaa}
+.film-credit p {font-size:clamp(18px,1.55vw,36px);letter-spacing:-.03em;margin-top:4px;font-weight:500}
+.soundtrack {gap:18px}
+.soundtrack .sleeve {width:clamp(54px,4vw,86px);box-shadow:0 4px 12px #0009}
+.soundtrack svg {width:21px;margin-left:16px}
+.film+.film {margin-top:120px}
+.tracks li.film-track {position:relative}
+.film-track:before {
+  content:'';position:absolute;inset:0 -8px;pointer-events:none;
+  background:linear-gradient(90deg,#fff1,transparent 95%);
+  border-left:1px solid #fff9;
+}
+.tracks .film-track .mv {color:#101010;background:var(--ink)}
+@media(max-width:740px) {
+  #video {--air:26px;padding-block:34px 50px}
+  #video h2 {font-size:min(11vw,54px)}
+  .running-time {font-size:11px;bottom:calc(100% + var(--air) + .25em);gap:12px}
+  .running-time:before {width:32px}
+  .screen {height:clamp(380px,min(124vw,61svh),670px);padding:clamp(23px,7vw,46px)}
+  .negative .reflection {
+    right:-34%;top:-22%;width:168%;object-position:50% 50%;
+    height:123%;mask-image:linear-gradient(0deg,transparent,#000 38%);
+  }
+  .negative:after {
+    background:linear-gradient(0deg,#000d,transparent 70%),
+      radial-gradient(ellipse 78% 58% at 54% 35%,transparent 17%,#0006 98%);
+  }
+  .film-info h3 {font-size:clamp(42px,13.7vw,74px);margin-bottom:22px}
+  .watch {font-size:13px;gap:12px}
+  .play {width:45px}
+  .film-credit {margin-top:22px;gap:10px}
+  .film-credit small {font-size:9px;letter-spacing:.08em}
+  .film-credit p {font-size:clamp(16px,4.2vw,21px)}
+  .soundtrack {gap:11px}
+  .soundtrack .sleeve {width:46px}
+  .soundtrack svg {width:17px;margin:0}
+}
+@media(max-width:360px){
+  .soundtrack {gap:8px}
+  .soundtrack .sleeve {width:40px}
+  .film-credit small {font-size:8.5px;letter-spacing:.04em}
+  .film-credit p {font-size:15px}
+}
+@media(max-width:740px) and (max-height:760px) and (orientation:portrait) {
+  #video {--air:20px;padding-block:22px 32px}
+  .screen {height:clamp(316px,56svh,430px);padding:6vw}
+  .film-info h3 {font-size:min(13.7vw,7.8svh);margin-bottom:17px}
+  .film-credit {margin-top:18px}
+}
+@media(min-width:741px) and (max-height:700px) {
+  #video {--air:22px;padding-block:25px 33px}
+  .screen {height:max(256px,52svh)}
+  .film-credit {margin-top:19px}
+}
+@media(max-height:560px) and (orientation:landscape) {
+  #video {--air:20px;padding-block:22px 30px}
+  .screen {height:max(200px,53svh);padding:20px 4vw}
+  .negative .reflection {width:80%;right:-7%;top:0;height:100%;object-position:50% 53%;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+  .film-info h3 {font-size:min(7.4vw,13svh);margin-bottom:16px}
+}
+
+/* A short opening from the centre, followed by the title and the play cue. */
+@keyframes gate {
+  0% {clip-path:inset(49.9% 5%)}
+  25% {clip-path:inset(46% 0)}
+  100% {clip-path:inset(0)}
+}
+@keyframes focus-glass {
+  0%,20% {opacity:.96}
+  75% {opacity:.29}
+  100% {opacity:.43}
+}
+@keyframes focus-portrait {
+  0%,24% {filter:var(--print) blur(8px)}
+  100% {filter:var(--print) blur(0)}
+}
+@keyframes film-title {
+  from {opacity:0;clip-path:inset(0 0 100%);translate:0 12px}
+  to {opacity:1;clip-path:inset(0);translate:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .screen.pending:not(.seen) :is(.negative,.film-info),.screen.pending:not(.seen)+.film-credit {opacity:0}
+  .screen.seen .negative {animation:gate 1.08s cubic-bezier(.35,.03,.12,1) backwards}
+  .screen.seen .glass {animation:focus-glass 1.95s ease-in-out backwards}
+  .screen.seen .reflection {animation:focus-portrait 1.55s ease-in-out backwards}
+  .screen.seen .film-info h3 {animation:film-title .76s .43s var(--ease) backwards}
+  .screen.seen .watch {animation:up .65s .68s var(--ease) backwards}
+  .screen.seen+.film-credit {animation:up .7s .75s var(--ease) backwards}
+  .film-track:before {animation:print .75s .45s var(--ease) backwards}
+  .play {transition:background .35s,color .35s,scale .42s var(--ease)}
+  .watch>.icon,.soundtrack svg,.soundtrack .sleeve {transition:transform .48s var(--ease)}
+  .screen:active .play {scale:.91}
+}
+@media(hover:hover) and (pointer:fine) {
+  .screen:is(:hover,:focus-visible) .play {background:var(--ink);color:var(--paper);scale:1.06}
+  .screen:hover .watch>.icon {transform:translate(3px,-3px)}
+  .soundtrack:hover .sleeve {transform:translateY(-3px) rotate(-4deg)}
+  .soundtrack:hover svg {transform:translateX(4px)}
+}

@@ -2,7 +2,7 @@
 
 熊本を拠点に活動するラッパー、Kazusaの公式サイト。AstroとTypeScriptで構築しています。
 
-[公式サイト](https://01-kazusa.pages.dev/) ・ [Music](https://01-kazusa.pages.dev/#music) ・ [Tightrope](https://01-kazusa.pages.dev/music/tightrope/)
+[公式サイト](https://01-kazusa.pages.dev/) ・ [Music](https://01-kazusa.pages.dev/#music) ・ [Video](https://01-kazusa.pages.dev/#video) ・ [Tightrope](https://01-kazusa.pages.dev/music/tightrope/)
 
 ## 開発
 
@@ -16,6 +16,7 @@ npm run dev
 - 作品、プロフィール、配信先は [src/catalog.ts](src/catalog.ts) で管理します。作品は新しい順に登録し、正方形の画像を public/covers に追加してください。
 - 作品ごとのページは `/music/作品ID/` に生成されます。共有済みのリンクを保つため、公開後は作品IDを維持してください。新しいIDには半角英小文字、数字、ハイフンを使います。
 - ジャケットの描画は [src/jacket.ts](src/jacket.ts)、操作は [src/experience.ts](src/experience.ts)、見開きの演出は [src/motion.ts](src/motion.ts) で調整できます。
+- [Video](src/components/Video.astro) は [雨粒の動き](src/glass.ts) と [映像の構図](src/styles/video.css) を分けて管理しています。MVを追加する際は catalog.ts の videos に収録作品のIDとYouTubeのURLを登録し、対応する曲の video にも同じURLを設定すると曲番が表示されます。still はサイト用の雨のレイヤーに使用する写真です。
 - 写真とジャケットのクレジットはサイト末尾の Credits、書体とアイコンのライセンスは [public/licenses](public/licenses) にあります。
 
 ## ビルドと自動公開
@@ -44,4 +45,5 @@ node qa/layout.mjs
 node qa/motion.mjs
 node qa/touch.mjs
 node qa/booklet.mjs
+node qa/video.mjs
 ```

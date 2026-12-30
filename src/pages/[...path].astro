@@ -4,9 +4,10 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/anton/latin-400.css';
 import '../styles/site.css';
 import '../styles/motion.css';
-import { artist, releases, videos, number, date, asset, releasePath, type Release } from '../catalog';
+import { artist, releases, number, date, asset, releasePath, type Release } from '../catalog';
 import Cover from '../components/Cover.astro';
 import Music from '../components/Music.astro';
+import Video from '../components/Video.astro';
 import Icon from '../components/Icon.astro';
 const nav = ['Music', 'Video', 'Profile', 'Links'];
 const social = Object.entries(artist.links);
@@ -84,16 +85,7 @@ const image = asset(release?.art ?? '/og.jpg');
       </div>
     </section>
     <Music/>
-    <section id="video" aria-label="Music Video">
-      {videos.map(v=><a class="film" href={v.url} target="_blank" rel="noopener">
-        <img src={asset(v.still)} alt="" loading="lazy"/>
-        <div class="film-head"><h2>Video</h2><span>{v.length}</span></div>
-        <div class="play">
-          <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path fill="currentColor" d="M2 2v28l24-14z"/></svg>
-        </div>
-        <div class="film-info"><div><small>Dir. {v.director}</small><h3>{v.name}</h3></div><span>Watch on YouTube <Icon name="out"/></span></div>
-      </a>)}
-    </section>
+    <Video/>
     <section id="profile">
       <div><h2>Profile</h2><figure><img class="portrait" src={asset('/photos/tram.webp')} width="1600" height="1067" loading="lazy" alt="夜の熊本市電の窓と乗客"/><figcaption>熊本市電　Photo by Christian Chen</figcaption></figure></div>
       <article>

@@ -1,0 +1,39 @@
+---
+import {asset, videos, releases, number} from '../catalog';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+---
+<section id="video" aria-labelledby="video-title">
+  <h2 id="video-title">Video</h2>
+  {videos.map(v=>{
+    const index=releases.findIndex(r=>r.id===v.release);
+    const record=releases[index];
+    const track=record?.tracks.findIndex(t=>t.video===v.url);
+    return <article class="film">
+      <small class="running-time">{v.length}</small>
+      <a class="screen" href={v.url} target="_blank" rel="noopener" draggable="false"
+         aria-label={v.name+' の公式MVをYouTubeで見る（新しいタブ）'}>
+        <div class="negative" aria-hidden="true">
+          <img class="rain" src={asset(v.still)} alt="" loading="lazy" draggable="false"/>
+          <img class="reflection" src={asset('/photos/kazusa.webp')} alt="" draggable="false"/>
+          <canvas class="glass" hidden></canvas>
+        </div>
+        <div class="film-info">
+          <h3>{v.name}</h3>
+          <div class="watch">
+            <span class="play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9z"/></svg></span>
+            Watch on YouTube <Icon name="out"/>
+          </div>
+        </div>
+      </a>
+      <div class="film-credit">
+        <div><small>Directed by</small><p>{v.director}</p></div>
+        {record && <button class="soundtrack" data-open={index} data-track={track} aria-haspopup="dialog" aria-label={record.name+' の収録曲を開く'}>
+          <Cover release={record}/>
+          <div><small>{record.type}{track>=0?' / Track '+number(track+1):''}</small><p>{record.name}</p></div>
+          <Icon name="next"/>
+        </button>}
+      </div>
+    </article>;
+  })}
+</section>

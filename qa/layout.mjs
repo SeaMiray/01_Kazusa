@@ -29,7 +29,11 @@ for(const agent of [chromium,webkit]){
     test(near(box('.identity p').left,box('.latest').left),'left');
     test(near(box('.scene').right,box('.hero-bottom').right),'right');
     test(near(box('#profile article').left,box('.networks').left),'footer');
-    test(gap('.play','.film-info')>5,'film');
+    test(gap('.film-info h3','.play')>10,'film title clearance');
+    test(gap('.screen','.soundtrack')>10,'film credits');
+    test(box('.watch').bottom<=box('.screen').bottom-12,'film link');
+    test(gap('#video h2','.running-time')>16,'film heading');
+    test(gap('.film-credit>div','.soundtrack')>8,'film columns');
     if (hasGutter) test(near(box('.jacket-copy').left,box('#profile article').left),'music column');
     if(innerWidth<=440 && innerHeight>innerWidth){
       const sleeve=box('.rack');

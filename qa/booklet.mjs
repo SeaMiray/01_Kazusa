@@ -48,7 +48,11 @@ for(const engine of [chromium,webkit]){
       await modal.waitFor();
       assert.equal(await active(),link.title);
       assert.equal(await p.title(),link.title+' — Kazusa');
-      await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
+      // The modal keeps offscreen lazy images outside WebKit's loading range.
+      await p.evaluate(()=>Promise.all([...document.images].map(img=>{
+        img.loading='eager';
+        return img.decode();
+      })));
       if(base.startsWith('https:')){
         assert.equal(await at('link[rel="canonical"]').getAttribute('href'),link.url);
         assert.equal(await at('[property="og:image"]').getAttribute('content'),link.cover);
