@@ -1,0 +1,216 @@
+#top {position:relative;container-type:inline-size;height:100vh;height:100svh;min-height:620px;isolation:isolate;overflow:hidden;background:#0b0b0b;user-select:none}
+#top:before {content:'';position:absolute;inset:0;background:linear-gradient(52deg,#0004,transparent 32%,#fff1 48%,transparent 62%),url('/press/paper.webp');background-size:auto,250px;opacity:.057}
+.scene {position:absolute;top:max(12svh,clamp(94px,7.4vw,120px));right:var(--gutter);bottom:max(11.5svh,80px);width:53%;background:#0b0b0b;isolation:isolate}
+.scene .frame {display:block;position:relative;overflow:hidden;width:100%;height:100%;touch-action:pan-y pinch-zoom;opacity:calc(1 - var(--fade,0));-webkit-touch-callout:none}
+.scene img {width:100%;height:100%;object-fit:cover;object-position:50% 53%;filter:grayscale(1) contrast(1.22) brightness(.93);transform:translate(4.3%,calc(var(--parallax,0px)*.45)) scale(1.23)}
+.scene figcaption {position:absolute;right:calc(100% + 18px);top:0;white-space:nowrap;font:500 clamp(10px,.79vw,15px)/1 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+.identity {position:absolute;top:47.5%;inset-inline:var(--gutter);transform:translateY(-50%);pointer-events:none}
+.identity h1 {font:400 min(17.75cqw,34svh)/.99 var(--display);margin-left:-.035em;letter-spacing:-.012em;text-transform:uppercase;color:#f2f1eb}
+.identity p {position:absolute;left:0;top:calc(100% + min(1.9vw,3.1svh));text-wrap:balance;width:fit-content;font:500 clamp(12px,1.05vw,23px)/1.6 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.19em}
+.hero-bottom {position:absolute;bottom:4.5svh;left:var(--gutter);right:var(--gutter);align-items:center}
+.feature,.latest,.latest strong,.scroll,.listen {display:flex;align-items:center}
+.feature {gap:clamp(26px,3vw,70px)}
+.latest {gap:16px}
+.latest .sleeve {width:clamp(58px,5vw,104px);flex-shrink:0;transition:transform .45s var(--ease)}
+.latest small {display:block;font-size:10px;letter-spacing:.05em}
+.latest strong {font-size:clamp(22px,1.85vw,34px);letter-spacing:-.035em;gap:10px;margin-top:4px;font-weight:550}
+.latest svg {width:16px;transition:transform .4s var(--ease)}
+.latest:hover svg {transform:rotate(90deg)}
+.latest:hover .sleeve {transform:translateY(-4px)}
+.listen {gap:14px;font-size:14px;min-height:44px;font-weight:500;position:relative}
+.listen svg {width:15px;transition:translate .4s var(--ease)}
+.listen:hover svg {translate:2px -2px}
+.scroll {align-self:flex-end;gap:14px;font-size:13px;min-height:44px}
+.scroll svg {width:20px;transform:rotate(90deg);transition:translate .4s var(--ease)}
+.scroll:hover svg {translate:0 4px}
+
+@media(max-width:850px){.identity p {letter-spacing:.11em}}
+@media(max-aspect-ratio:1/1){.scene {top:14%;width:68%}}
+@media(max-width:740px){
+  #top {min-height:540px}
+  .scene {top:max(76px,11%);width:78%}
+  .scene img {object-position:50% 48%}
+  .scene figcaption {writing-mode:vertical-rl;right:calc(100% + 11cqw - 1em);font-size:9px}
+  .identity p {font-size:clamp(11px,3.2vw,15px);letter-spacing:.14em}
+  .hero-bottom {bottom:max(5svh,env(safe-area-inset-bottom))}
+  .feature {justify-content:space-between;width:100%;gap:8px}
+  .latest {gap:13px}
+  .latest strong {font-size:20px;gap:8px}
+  .latest small {font-size:9px}
+  .latest .sleeve {width:54px}
+  .latest {text-align:left}
+  .listen {font-size:13px;gap:8px}
+  .scroll {display:none}
+}
+@media(min-aspect-ratio: 1001/1000) and (min-width:741px){
+.identity h1 {--edge:calc(47cqw - var(--gutter)*2 + .035em);background:linear-gradient(90deg,#f2f1eb var(--edge),#111 var(--edge));background-clip:text;color:transparent}
+}
+@media(max-aspect-ratio:1/1),(max-width:740px) {
+.scene {bottom:max(30.5%,168px)}
+.scene img {transform:translateY(calc(var(--parallax,0px)*.4)) scale(1.29)}
+.scene .frame::after {content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.74))}
+.identity {top:calc(100% - max(30.5%,168px))}
+.identity p {top:calc(100% + clamp(13px,2.1svh,26px))}
+.identity h1 {font-size:min(33.15cqw,18.25svh)}
+}
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:5/4) and (min-width:741px){
+  .scene img {object-position:40% 53%}
+  .identity h1 {font-size:17.1cqw}
+}
+@media(min-aspect-ratio:2/1) and (min-width:1100px){
+  .identity h1 {font-size:min(17.1cqw,42svh)}
+}
+@media(min-width:741px) and (min-height:561px) and (max-height:620px) {
+  #top {min-height:560px}
+  .scene {top:82px;bottom:16%}
+  .latest .sleeve {width:54px}
+}
+@media(max-height:560px) and (orientation:landscape) {
+  #top {min-height:320px}
+  .scene {bottom:20%;top:70px;width:53%}
+  .identity {top:46%}
+  .scene figcaption {writing-mode:horizontal-tb;right:calc(100% + 12px)}
+  .scene img {object-position:50% 45%;transform:translateX(2%) scale(1.06)}
+  .identity h1 {font-size:min(16vw,35svh)}
+  .identity p {top:calc(100% + 9px)}
+  .scene .frame::after {display:none}
+  .hero-bottom {bottom:18px}
+  .latest .sleeve {width:46px}
+  .scroll svg {height:24px}
+}
+@media(max-width:740px) and (max-height:560px) and (orientation:landscape) {
+  .identity h1 {font-size:12.8cqw}
+  .identity p {font-size:11px;letter-spacing:.04em;width:calc(36cqw - 8px)}
+  .scene figcaption {font-size:9px}
+}
+@media(max-width:640px) and (max-height:560px) and (orientation:landscape) {
+  .scene {width:48%}
+  .identity p {width:39cqw}
+}
+
+/* A diagonal strip of studio light, in the direction of the Tightrope cover.
+   Each flag is twice the size of the print so it can move past its edges. */
+.exposure,.light,.light span {position:absolute;inset:0;pointer-events:none}
+.exposure {transform-origin:50% 48%}
+.light {overflow:hidden}
+.light span {inset:-50%;transition:translate 1.25s cubic-bezier(.18,.76,.17,1)}
+.light span:first-child {
+  background:linear-gradient(52deg,#090909 24%,#0b0b0bf0 26%,#09090844 30%,#0b0b0b16 32%,transparent 36%);
+  translate:calc(var(--offset,0%) + var(--narrow,0%)) calc(0% - var(--offset,0%) - var(--narrow,0%));
+}
+.light span:last-child {
+  background:linear-gradient(52deg,transparent 57%,#09090812 60%,#0a0a0a80 63%,#090909da 69%,#090909 75%);
+  translate:calc(var(--offset,0%) - var(--narrow,0%)) calc(0% - var(--offset,0%) + var(--narrow,0%));
+}
+.scene .frame:before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 75% 78% at 51% 44%,transparent 33%,#0c09053a 85%,#0c09058a);
+  mix-blend-mode:multiply;
+}
+.name-mask {clip-path:inset(-.1em -1em 0)}
+.identity p span {display:inline-block}
+.identity p span:last-child {margin-left:.5em}
+.listen:after {
+  content:'';position:absolute;left:0;right:29px;bottom:8px;
+  height:1px;background:currentColor;opacity:.48;transform-origin:left;
+}
+.descent {display:block;overflow:hidden}
+@media(max-width:740px) {
+  .listen:after {right:23px}
+}
+@media(max-aspect-ratio:1/1),(max-width:740px) {
+  .light span:first-child {
+    background:linear-gradient(52deg,#090909 25%,#090909cf 29%,#09090988 35%,#0b0b0b18 39%,transparent 43%);
+  }
+}
+@media(max-width:740px) and (max-height:740px) and (orientation:portrait){
+  .identity p {top:calc(100% + 10px);font-size:clamp(11px,3.1vw,13px)}
+  .hero-bottom {bottom:max(4.2svh,env(safe-area-inset-bottom))}
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .identity p span:last-child {margin-left:0}
+  .identity p {top:calc(100% + 9px)}
+}
+@keyframes expose-left {
+  0% {transform:translate(17%,-17%)}
+  24% {transform:translate(13%,-13%)}
+  100% {transform:none}
+}
+@keyframes expose-right {
+  0% {transform:translate(-10%,10%)}
+  26% {transform:translate(-8%,8%)}
+  100% {transform:none}
+}
+@keyframes flower-close {
+  from {transform:scale(1.72);opacity:.67}
+  19% {opacity:1}
+  to {transform:scale(1);opacity:1}
+}
+@keyframes cover-name {
+  from {clip-path:polygon(-40% 0,-20% 0,0 100%,-40% 100%)}
+  to {clip-path:polygon(-40% 0,100% 0,120% 100%,-40% 100%)}
+}
+@keyframes cover-word {
+  from {opacity:0;transform:translateX(-.65em)}
+  to {opacity:1;transform:none}
+}
+@keyframes arrow-pass {
+  42% {translate:0 135%}
+  43% {translate:0 -135%}
+  100% {translate:0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .exposure {animation:flower-close 1.94s cubic-bezier(.37,.02,.09,1) backwards}
+  .light span:first-child {animation:expose-left 1.05s cubic-bezier(.37,0,.13,1) backwards}
+  .light span:last-child {animation:expose-right 2.08s cubic-bezier(.44,0,.09,1) backwards}
+  .name-mask h1 {animation:cover-name 1.16s .26s cubic-bezier(.55,0,.14,1) backwards}
+  .scene figcaption {animation:cover-word .75s .65s var(--ease) backwards}
+  .identity p span {animation:cover-word .7s .73s var(--ease) backwards}
+  .identity p span:nth-child(2) {animation-delay:.89s}
+  .identity p span:nth-child(3) {animation-delay:1.05s}
+  .identity p span:nth-child(4) {animation-delay:1.23s}
+  .hero-bottom {animation:up .7s .69s var(--ease) backwards}
+  .scroll svg {animation:arrow-pass 1.18s 1.78s var(--ease) backwards}
+  .listen:hover:after {animation:rule-in .46s var(--ease)}
+}
+
+
+#top.still *,#top.still .exposure:after {animation:none}
+@media(prefers-reduced-motion:no-preference){
+  .exposure {transition:scale 1.36s var(--ease)}
+  .scene img {transition:filter 1.12s ease}
+  .lit .light span {transition-duration:.54s}
+  .directing .frame {--narrow:8.5%}
+  .directing .light span {transition-duration:.32s}
+  .directing .exposure {scale:1.32;transition-duration:1.08s}
+  .directing .scene img {filter:grayscale(.78) contrast(1.17) brightness(.98);transition-duration:.78s}
+  .exposure {overflow:hidden}
+  .exposure:after {
+    content:"";position:absolute;inset:-18%;background:url('/press/paper.webp') repeat center / 200px;
+    mix-blend-mode:soft-light;opacity:.15;animation:expose-grain 2.85s steps(1) backwards;
+  }
+  .directing .exposure:after {animation-duration:1.5s}
+}
+@keyframes expose-grain {
+  0% {opacity:.68;translate:4% 3%}
+  4%,37% {opacity:.48;translate:-7% -4%}
+  8%,33% {translate:11% 10%}
+  13%,41% {translate:4% -8%}
+  18%,45% {opacity:.32;translate:-3% 8%}
+  23%,50% {translate:4% 10%}
+  28%,57% {opacity:.22;translate:-4% -12%}
+  68%,88% {translate:8% 11%}
+  77% {translate:10% -12%}
+  100% {opacity:.15;translate:0}
+}
+
+
+/* Keep the wall behind the type lit on hover. When the flags close,
+   the last letters turn back to ivory with the rest of the name. */
+@media(min-aspect-ratio:1001/1000) and (min-width:741px) and (prefers-reduced-motion:no-preference){
+  .identity h1 {transition:color .32s .12s ease}
+  .lit .light span:first-child {translate:calc(var(--offset)*.32) calc(var(--offset)*-.32)}
+  .directing .identity h1 {color:#f2f1eb;transition-duration:.18s;transition-delay:.035s}
+  .directing .light span:first-child {translate:calc(18% + var(--offset)*.24) calc(-18% - var(--offset)*.24)}
+  .directing .light span:last-child {translate:calc(-6% + var(--offset)*.72) calc(6% - var(--offset)*.72)}
+}

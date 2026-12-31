@@ -1,0 +1,28 @@
+---
+import { artist, releases, date, asset } from '../catalog';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+---
+<section id="top" aria-label="表紙">
+  <figure class="scene">
+    <span class="frame">
+      <span class="exposure"><img width="1920" height="1920" fetchpriority="high" src={asset('/photos/kazusa.webp')} draggable="false" alt="黒い花を手にしたKazusa"/></span>
+      <span class="light" aria-hidden="true"><span></span><span></span></span>
+    </span>
+    <figcaption>{artist.location}</figcaption>
+  </figure>
+  <div class="identity">
+    <div class="name-mask"><h1>{artist.name}</h1></div>
+    <p lang="ja">{artist.refrain.map(part=><span>{part}</span>)}<span>熊本生まれの表現者</span></p>
+  </div>
+  <div class="hero-bottom">
+    <div class="feature">
+      <button class="latest" data-open="0" aria-haspopup="dialog">
+        <Cover release={releases[0]}/>
+        <span><small>{releases[0].type} &nbsp; {date(releases[0].date)}</small><strong>{releases[0].name}<Icon name="plus"/></strong></span>
+      </button>
+      <a class="listen" href={'https://linkco.re/'+releases[0].linkcore+'?lang=ja'} target="_blank" rel="noopener">Listen now <Icon name="out"/></a>
+    </div>
+    <a href="#music" class="scroll" aria-label="Scroll 音楽作品へ">Scroll <span class="descent"><Icon name="next"/></span></a>
+  </div>
+</section>

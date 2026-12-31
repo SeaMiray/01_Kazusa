@@ -38,7 +38,7 @@ async function run(width,height,label) {
   const current = () => at('.release:visible h3').innerText();
   await p.goto(base);
   await p.evaluate(()=>document.fonts.ready);
-  await settle(1450);
+  await settle(3100);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.equal(await p.locator('video,audio,iframe').count(),0);
   await shot('top');

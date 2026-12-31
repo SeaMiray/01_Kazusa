@@ -2,6 +2,7 @@
 @import './video.css';
 @import './profile.css';
 @import './links.css';
+@import './opening.css';
 :root {
   color-scheme:dark;
   --paper:#101010;
@@ -51,31 +52,7 @@ header nav a:is(:hover,[aria-current]):after {transform:scaleX(1);transform-orig
 .social a:nth-child(2) svg {width:22px;height:22px}
 .social a:hover {opacity:.6}
 #menu,#mobile {display:none}
-#top {position:relative;container-type:inline-size;height:100vh;height:100svh;min-height:620px;isolation:isolate;overflow:hidden;background:#0b0b0b;user-select:none}
-#top:before {content:'';position:absolute;inset:0;background-image:url('/press/paper.webp');opacity:.045;mix-blend-mode:luminosity}
-.scene {position:absolute;top:max(12svh,clamp(94px,7.4vw,120px));right:var(--gutter);bottom:max(11.5svh,80px);width:53%;background:#171717}
-.scene .frame {display:block;overflow:hidden;width:100%;height:100%}
-.scene img {width:100%;height:100%;object-fit:cover;object-position:50% 53%;filter:grayscale(1) contrast(1.16) brightness(.86);transform:translateY(calc(var(--parallax,0px)*.45)) scale(1.26)}
-.scene figcaption {position:absolute;right:calc(100% + 18px);top:0;white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.identity {position:absolute;top:47.5%;inset-inline:var(--gutter);transform:translateY(-50%);pointer-events:none}
-h1 {font:400 min(17.8cqw,34svh)/.99 var(--display);margin-left:-.035em;letter-spacing:-.012em;text-transform:uppercase;color:#f2f1eb}
-.identity p {position:absolute;left:0;top:calc(100% + min(2.2vw,3.5svh));text-wrap:balance;width:fit-content;font:500 clamp(12px,1.05vw,23px)/1.6 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.19em}
-.hero-bottom {position:absolute;bottom:4.5svh;left:var(--gutter);right:var(--gutter);align-items:center}
-.feature,.latest,.latest strong,.counter,.round,.scroll,.listen {display:flex;align-items:center}
-.feature {gap:clamp(26px,3vw,70px)}
-.latest {gap:16px}
-.latest .sleeve {width:clamp(58px,5vw,104px);flex-shrink:0;transition:transform .45s var(--ease)}
-.latest small {display:block;font-size:10px;letter-spacing:.05em}
-.latest strong {font-size:clamp(22px,1.85vw,34px);letter-spacing:-.035em;gap:10px;margin-top:4px;font-weight:550}
-.latest svg {width:16px;transition:transform .4s var(--ease)}
-.latest:hover svg {transform:rotate(90deg)}
-.latest:hover .sleeve {transform:translateY(-4px)}
-.listen {gap:14px;font-size:14px;min-height:44px;font-weight:500;text-underline-offset:6px;text-decoration:underline;text-decoration-color:#fff8}
-.listen svg {width:15px;transition:translate .4s var(--ease)}
-.listen:hover svg {translate:2px -2px}
-.scroll {align-self:flex-end;gap:14px;font-size:13px;min-height:44px}
-.scroll svg {width:20px;transform:rotate(90deg);transition:translate .4s var(--ease)}
-.scroll:hover svg {translate:0 4px}
+.counter,.round {display:flex;align-items:center}
 .counter {gap:14px;font-size:12px;letter-spacing:.02em}
 .counter b {font-weight:500;color:var(--ink)}
 .counter i {width:50px;height:1px;background:currentColor;opacity:.5}
@@ -85,10 +62,7 @@ h1 {font:400 min(17.8cqw,34svh)/.99 var(--display);margin-left:-.035em;letter-sp
 @keyframes up {from{opacity:0;translate:0 12px}to{opacity:1;translate:0}}
 
 @media(max-width:1100px){:root {--cover-width:43%;--column-gap:6%}}
-@media(max-width:850px){:root {--cover-width:45%;--column-gap:5%}
-  .identity p {letter-spacing:.11em}
-}
-@media(max-aspect-ratio:1/1){.scene {top:14%;width:68%}}
+@media(max-width:850px){:root {--cover-width:45%;--column-gap:5%}}
 @media(max-width:740px){
   :root {--gutter:5.5vw;scroll-padding-top:60px}
   header {height:76px}
@@ -102,61 +76,11 @@ h1 {font:400 min(17.8cqw,34svh)/.99 var(--display);margin-left:-.035em;letter-sp
   #mobile>a svg {margin-left:auto}
   #mobile .social {margin-top:4vh;gap:10px}
   .mark {width:62px}
-  #top {min-height:540px}
-  .scene {top:max(76px,11%);width:76%}
-  .scene img {object-position:50% 45%;transform:translateY(calc(var(--parallax,0px)*.4)) scale(1.13)}
-  .scene figcaption {writing-mode:vertical-rl;right:calc(100% + 13cqw - 1em);font-size:9px}
-  .identity p {font-size:clamp(11px,3vw,14px);letter-spacing:.11em}
-  .hero-bottom {bottom:max(5svh,env(safe-area-inset-bottom))}
-  .feature {justify-content:space-between;width:100%;gap:8px}
-  .latest {gap:13px}
-  .latest strong {font-size:20px;gap:8px}
-  .latest small {font-size:9px}
-  .latest .sleeve {width:54px}
-  .latest {text-align:left}
-  .listen {font-size:13px;gap:8px}
-  .scroll {display:none}
-}
-@media(min-aspect-ratio: 1001/1000) and (min-width:741px){
-h1 {--edge:calc(47cqw - var(--gutter)*2 + .035em);background:linear-gradient(90deg,#f2f1eb var(--edge),#111 var(--edge));background-clip:text;color:transparent}
-}
-@media(max-aspect-ratio:1/1),(max-width:740px) {
-.scene {bottom:max(30%,162px)}
-.scene .frame {position:relative}
-.scene .frame::after {content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.74))}
-.identity {top:calc(100% - max(30%,162px))}
-.identity p {top:calc(100% + 10px)}
-h1 {font-size:min(28vw,14svh)}
 }
 @media(min-width:741px) and (min-height:561px) and (max-height:620px) {
-  #top {min-height:560px}
-  .scene {top:82px;bottom:16%}
   header {height:78px}
-  .latest .sleeve {width:54px}
 }
-@media(max-height:560px) and (orientation:landscape) {
-  #top {min-height:360px}
-  .scene {bottom:20%;top:70px;width:53%}
-  .identity {top:46%}
-  .scene figcaption {writing-mode:horizontal-tb;right:calc(100% + 12px)}
-  .scene img {object-position:50% 45%;transform:scale(1.06)}
-  h1 {font-size:min(17vw,35svh)}
-  .identity p {top:calc(100% + 9px)}
-  .scene .frame::after {display:none}
-  header {height:64px}
-  .hero-bottom {bottom:18px}
-  .latest .sleeve {width:46px}
-  .scroll svg {height:24px}
-}
-@media(max-width:740px) and (max-height:560px) and (orientation:landscape) {
-  h1 {font-size:12.8cqw}
-  .identity p {font-size:11px;letter-spacing:.04em;width:calc(36cqw - 8px)}
-  .scene figcaption {font-size:9px}
-}
-@media(max-width:640px) and (max-height:560px) and (orientation:landscape) {
-  .scene {width:48%}
-  .identity p {width:39cqw}
-}
+@media(max-height:560px) and (orientation:landscape){header {height:64px}}
 @media(max-width:360px) {
   .end>a {gap:5px}
 }
@@ -164,7 +88,7 @@ h1 {font-size:min(28vw,14svh)}
   :root {--cover-width:40%;--column-gap:6%}
 }
 @media(forced-colors:active) {
-  h1 {background:none;color:CanvasText}
+  .identity h1 {background:none;color:CanvasText}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}

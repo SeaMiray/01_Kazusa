@@ -7,7 +7,7 @@ const data = path=>'data:'+mime[extname(path)]+';base64,'+read(path).toString('b
 const html=read('/index.html').toString()
   .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,path)=>'<style>'+read(path).toString().replace(/url\((\/[^)]+)\)/g,(_,file)=>'url('+data(file)+')')+'</style>')
   .replace(/<script type="module" src="([^"]+)"><\/script>/g,(_,path)=>'<script type="module">'+read(path).toString()+'</script>')
-  .replace(/"(\/[^"]+\.(?:webp|svg|jpg|png))"/g,(_,path)=>'"'+data(path)+'"')
+  .replace(/"(\/[^"]+\.(?:webp|svg|jpg|png|woff2))"/g,(_,path)=>'"'+data(path)+'"')
   .replace('</body>',()=>['inter-tight','anton','ibm-plex-mono','simple-icons']
     .map(name=>'<!-- '+name+'\n'+read('/licenses/'+name+'.txt').toString().replaceAll('--','- -')+' -->').join('')+'</body>');
 writeFileSync('Kazusa-Preview.html',html);

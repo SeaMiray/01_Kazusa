@@ -24,7 +24,12 @@ for(const agent of [chromium,webkit]){
     test(box('.identity p').height<parseFloat(getComputedStyle(el('.identity p')).lineHeight)+1,'wrap');
     test(gap('.identity p','.feature')>9,'bottom gap');
     test(gap('.identity p','.scene')>4||gap('.scene','.identity p')>6,'copy x photo');
-    test(box('.latest').bottom<=innerHeight-14 || innerHeight<360,'album clipped');
+    test(box('.latest').bottom<=innerHeight-14,'album clipped');
+    const frame=box('.scene'), name=box('h1');
+    test(near(name.left+parseFloat(getComputedStyle(el('h1')).fontSize)*.035,box('.latest').left),'name alignment');
+    test(frame.top>=box('header').bottom-10,'photo under menu');
+    test(box('.scene figcaption').right<=frame.left-8,'photo caption');
+    test(box('.identity p').right<=innerWidth-12,'statement width');
     test(gap('.latest','.listen')>=7,'latest overlap');
     test(near(box('.identity p').left,box('.latest').left),'left');
     test(near(box('.scene').right,box('.hero-bottom').right),'right');

@@ -15,6 +15,7 @@ npm run dev
 
 - 作品、プロフィール、配信先は [src/catalog.ts](src/catalog.ts) で管理します。作品は新しい順に登録し、正方形の画像を public/covers に追加してください。
 - 作品ごとのページは `/music/作品ID/` に生成されます。共有済みのリンクを保つため、公開後は作品IDを維持してください。新しいIDには半角英小文字、数字、ハイフンを使います。
+- [表紙](src/components/Opening.astro) は本人写真と最新作を表示します。[光と文字の演出](src/styles/opening.css) と [写真上の操作](src/opening.ts) を分けています。表紙を変更したら、プレビューを起動して node qa/share.mjs で共有画像を更新してから再ビルドしてください。
 - ジャケットの描画は [src/jacket.ts](src/jacket.ts)、操作は [src/experience.ts](src/experience.ts)、見開きの演出は [src/motion.ts](src/motion.ts) で調整できます。
 - [Video](src/components/Video.astro) は [雨粒の動き](src/glass.ts) と [映像の構図](src/styles/video.css) を分けて管理しています。MVを追加する際は catalog.ts の videos に収録作品のIDとYouTubeのURLを登録し、対応する曲の video にも同じURLを設定すると曲番が表示されます。still はサイト用の雨のレイヤーに使用する写真です。
 - [Profile](src/components/Profile.astro) の写真は作品IDと熊本市電の写真で構成しています。[写真の操作](src/profile.ts) は横スワイプ、タップ、長押し、左右キー、スペースキーに対応します。引用は [TuneCore JapanのKazusaのプロフィール](https://www.tunecore.co.jp/artists?id=1125266) に掲載された一節です。文章の編集時は catalog.ts の artist.quote と artist.bio を分けて管理してください。
@@ -44,6 +45,7 @@ npx playwright install chromium webkit
 npm test
 node qa/browser.mjs --webkit
 node qa/layout.mjs
+node qa/opening.mjs
 node qa/motion.mjs
 node qa/touch.mjs
 node qa/booklet.mjs

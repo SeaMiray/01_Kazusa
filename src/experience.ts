@@ -1,6 +1,7 @@
 import {follow,releaseDrag,turn,resetFold} from './jacket';
 import {shiftLabel,clearFlight,openSleeve,turnPage,enablePullDown} from './motion';
 import {linkedBook,showLink,closeLink} from './links';
+import {fadeCover} from './opening';
 import './glass';
 import './profile';
 import {returnToCover} from './outro';
@@ -247,7 +248,12 @@ function syncScroll() {
     films.forEach(f=>f.style.setProperty('--drift',reduced.matches?'0px':(-amount*video.height*.048)+'px'));
   }
   header.classList.toggle('pinned', scrollY > 45);
-  if (scrollY < innerHeight * 1.2) scene.style.setProperty('--parallax',reduced.matches ? '0px' : (scrollY * .085) + 'px');
+  if(scrollY>45)fadeCover();
+  if (scrollY < innerHeight * 1.2){
+    const travel=reduced.matches?0:Math.max(scrollY,0);
+    scene.style.setProperty('--parallax',travel*.085+'px');
+    scene.style.setProperty('--fade',String(Math.min(.88,travel/innerHeight*.95)));
+  }
 }
 reduced.addEventListener('change',syncScroll);
 window.addEventListener('resize',syncScroll);

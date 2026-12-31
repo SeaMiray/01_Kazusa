@@ -2,10 +2,11 @@
 import '@fontsource-variable/inter-tight';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/anton/latin-400.css';
+import headingFont from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 import '../styles/site.css';
 import '../styles/motion.css';
-import { artist, releases, number, date, asset, releasePath, type Release } from '../catalog';
-import Cover from '../components/Cover.astro';
+import { artist, releases, number, asset, releasePath, type Release } from '../catalog';
+import Opening from '../components/Opening.astro';
 import Music from '../components/Music.astro';
 import Links from '../components/Links.astro';
 import Profile from '../components/Profile.astro';
@@ -37,6 +38,7 @@ const image = asset(release?.art ?? '/og.jpg');
   <meta name="description" content={description}/>
   <meta name="theme-color" content="#101010"/>
   <link rel="icon" href={asset('/mark.svg')}/>
+  <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous"/>
   <link rel="preload" as="image" href={asset(release?.art ?? '/photos/kazusa.webp')}/>
   {url && <link rel="canonical" href={url}/>}
   {url && <meta property="og:url" content={url}/>}
@@ -66,26 +68,7 @@ const image = asset(release?.art ?? '/og.jpg');
     <div class="social">{social.map(([name,href])=><a href={href} aria-label={name} target="_blank" rel="noopener"><Icon name={name}/></a>)}</div>
   </nav>
   <main>
-    <section id="top" aria-label="表紙">
-      <figure class="scene">
-        <span class="frame"><img width="1920" height="1920" fetchpriority="high" src={asset('/photos/kazusa.webp')} draggable="false" alt="黒い花を手にしたKazusa"/></span>
-        <figcaption>Kumamoto, Japan</figcaption>
-      </figure>
-      <div class="identity">
-        <div class="name-mask"><h1>{artist.name}</h1></div>
-        <p lang="ja">{artist.refrain.map(part=><span>{part}</span>)}<span>熊本生まれの表現者</span></p>
-      </div>
-      <div class="hero-bottom">
-        <div class="feature">
-          <button class="latest" data-open="0" aria-haspopup="dialog">
-            <Cover release={releases[0]}/>
-            <span><small>{releases[0].type} &nbsp; {date(releases[0].date)}</small><strong>{releases[0].name}<Icon name="plus"/></strong></span>
-          </button>
-          <a class="listen" href={'https://linkco.re/'+releases[0].linkcore+'?lang=ja'} target="_blank" rel="noopener">Listen now <Icon name="out"/></a>
-        </div>
-        <a href="#music" class="scroll" aria-label="Scroll 音楽作品へ">Scroll <Icon name="next"/></a>
-      </div>
-    </section>
+    <Opening/>
     <Music/>
     <Video/>
     <Profile/>
